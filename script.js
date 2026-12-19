@@ -32,6 +32,12 @@ const usuarioActual = document.getElementById("usuarioActual");
 const panelRecuerdos =
     document.getElementById("panelRecuerdos");
 
+const fotoRecuerdo = document.getElementById("fotoRecuerdo");
+const textoRecuerdo = document.getElementById("textoRecuerdo");
+const btnSubirRecuerdo = document.getElementById("btnSubirRecuerdo");
+const mensajeRecuerdo = document.getElementById("mensajeRecuerdo");
+const listaRecuerdos = document.getElementById("listaRecuerdos");
+
 
 // ==============================
 // TE EXTRAÑÉ
@@ -630,6 +636,232 @@ function mostrarCartitasPorFecha(
 
 
 // ==============================
+// NUESTROS RECUERDOS - CARGAR GALERÍA
+// ==============================
+
+async function cargarRecuerdos() {
+
+    listaRecuerdos.innerHTML = `
+        <p class="sin-recuerdos">Cargando nuestros recuerdos... ♡</p>
+    `;
+
+    const { data, error } = await supabaseClient
+        .from("recuerdos")
+        .select("id, user_id, nombre, storage_path, descripcion, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Error cargando recuerdos:", error);
+        listaRecuerdos.innerHTML = `
+            <p class="sin-recuerdos">No se pudieron cargar los recuerdos.</p>
+        `;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        listaRecuerdos.innerHTML = `
+            <div class="recuerdo-vacio">
+                <div class="recuerdo-vacio-icono">♡</div>
+                <h3>Todavía no tenemos recuerdos guardados</h3>
+                <p>Aquí iremos guardando nuestras fotos, momentos y recuerdos juntos.</p>
+            </div>
+        `;
+        return;
+    }
+
+    const { data: authData } = await supabaseClient.auth.getUser();
+    const usuario = authData.user;
+
+    listaRecuerdos.innerHTML = "";
+
+    for (const recuerdo of data) {
+
+        const { data: archivo, error: errorUrl } = await supabaseClient
+            .storage
+            .from("recuerdos")
+            .createSignedUrl(recuerdo.storage_path, 3600);
+
+        if (errorUrl) {
+            console.error("Error obteniendo fotografía:", errorUrl);
+            continue;
+        }
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "recuerdo-tarjeta";
+
+        const imagen = document.createElement("img");
+        imagen.className = "recuerdo-foto";
+        imagen.src = archivo.signedUrl;
+        imagen.alt = recuerdo.descripcion || "Nuestro recuerdo";
+        imagen.loading = "lazy";
+
+        const pie = document.createElement("div");
+        pie.className = "recuerdo-pie";
+
+        const descripcion = document.createElement("p");
+        descripcion.className = "recuerdo-descripcion";
+        descripcion.textContent = recuerdo.descripcion || "Un momento para recordar. ♡";
+
+        const informacion = document.createElement("small");
+        const fecha = new Date(recuerdo.created_at);
+        const fechaTexto = fecha.toLocaleDateString("es-PE", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            timeZone: "America/Lima"
+        });
+        informacion.textContent = `Guardado por ${recuerdo.nombre} · ${fechaTexto}`;
+
+        pie.appendChild(descripcion);
+        pie.appendChild(informacion);
+
+        tarjeta.appendChild(imagen);
+        tarjeta.appendChild(pie);
+
+        // Cada persona puede eliminar los recuerdos que ella misma subió.
+        if (usuario && usuario.id === recuerdo.user_id) {
+            const eliminar = document.createElement("button");
+            eliminar.type = "button";
+            eliminar.className = "btn-eliminar-recuerdo";
+            eliminar.textContent = "Eliminar";
+            eliminar.addEventListener("click", async function () {
+                const confirmar = confirm("¿Quieres eliminar este recuerdo?");
+                if (!confirmar) return;
+
+                eliminar.disabled = true;
+
+                const { error: errorArchivo } = await supabaseClient
+                    .storage
+                    .from("recuerdos")
+                    .remove([recuerdo.storage_path]);
+
+                if (errorArchivo) {
+                    console.error("Error eliminando fotografía:", errorArchivo);
+                    mensajeRecuerdo.textContent = "No se pudo eliminar la fotografía.";
+                    eliminar.disabled = false;
+                    return;
+                }
+
+                const { error: errorRegistro } = await supabaseClient
+                    .from("recuerdos")
+                    .delete()
+                    .eq("id", recuerdo.id);
+
+                if (errorRegistro) {
+                    console.error("Error eliminando recuerdo:", errorRegistro);
+                    mensajeRecuerdo.textContent = "La foto se quitó del almacenamiento, pero no se pudo borrar su registro.";
+                    eliminar.disabled = false;
+                    return;
+                }
+
+                mensajeRecuerdo.textContent = "Recuerdo eliminado.";
+                await cargarRecuerdos();
+            });
+
+            pie.appendChild(eliminar);
+        }
+
+        listaRecuerdos.appendChild(tarjeta);
+    }
+
+    if (!listaRecuerdos.children.length) {
+        listaRecuerdos.innerHTML = `
+            <p class="sin-recuerdos">No se pudieron mostrar las fotografías.</p>
+        `;
+    }
+}
+
+
+// ==============================
+// NUESTROS RECUERDOS - SUBIR FOTO
+// ==============================
+
+btnSubirRecuerdo.addEventListener("click", async function () {
+
+    const archivo = fotoRecuerdo.files[0];
+    const descripcion = textoRecuerdo.value.trim();
+
+    if (!archivo) {
+        mensajeRecuerdo.textContent = "Primero selecciona una fotografía. ♡";
+        return;
+    }
+
+    const tiposPermitidos = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!tiposPermitidos.includes(archivo.type)) {
+        mensajeRecuerdo.textContent = "Usa una imagen JPG, PNG o WEBP.";
+        return;
+    }
+
+    if (archivo.size > 8 * 1024 * 1024) {
+        mensajeRecuerdo.textContent = "La fotografía debe pesar menos de 8 MB.";
+        return;
+    }
+
+    const { data: authData, error: errorUsuario } = await supabaseClient.auth.getUser();
+    const user = authData?.user;
+
+    if (errorUsuario || !user) {
+        mensajeRecuerdo.textContent = "Debes iniciar sesión para guardar un recuerdo.";
+        return;
+    }
+
+    const nombre = obtenerNombre(user);
+    const extension = archivo.type === "image/png"
+        ? "png"
+        : archivo.type === "image/webp" ? "webp" : "jpg";
+
+    const rutaArchivo = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+    btnSubirRecuerdo.disabled = true;
+    mensajeRecuerdo.textContent = "Subiendo nuestra fotografía... ♡";
+
+    const { error: errorSubida } = await supabaseClient
+        .storage
+        .from("recuerdos")
+        .upload(rutaArchivo, archivo, {
+            contentType: archivo.type,
+            upsert: false
+        });
+
+    if (errorSubida) {
+        console.error("Error subiendo recuerdo:", errorSubida);
+        mensajeRecuerdo.textContent = "No se pudo subir la fotografía. Revisa la configuración de Supabase.";
+        btnSubirRecuerdo.disabled = false;
+        return;
+    }
+
+    const { error: errorRegistro } = await supabaseClient
+        .from("recuerdos")
+        .insert({
+            user_id: user.id,
+            nombre: nombre,
+            storage_path: rutaArchivo,
+            descripcion: descripcion
+        });
+
+    if (errorRegistro) {
+        console.error("Error guardando registro del recuerdo:", errorRegistro);
+
+        await supabaseClient.storage
+            .from("recuerdos")
+            .remove([rutaArchivo]);
+
+        mensajeRecuerdo.textContent = "La foto se subió, pero no se pudo guardar su información.";
+        btnSubirRecuerdo.disabled = false;
+        return;
+    }
+
+    fotoRecuerdo.value = "";
+    textoRecuerdo.value = "";
+    mensajeRecuerdo.textContent = "Nuestro recuerdo se guardó correctamente. ♡";
+
+    await cargarRecuerdos();
+    btnSubirRecuerdo.disabled = false;
+});
+
+
+// ==============================
 // MOSTRAR APLICACIÓN
 // ==============================
 
@@ -652,6 +884,7 @@ function mostrarAplicacion(user) {
 
     cargarRegistro();
     cargarHistorialExtrane();
+    cargarRecuerdos();
 }
 
 
