@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -600,183 +601,405 @@
 
                     <!-- PANEL CARTITAS -->
 
-<div
-    id="panelCartitas"
-    class="panel-cartitas"
->
-    <div class="chat-encabezado">
-        <div class="chat-avatar">
-            💌
-        </div>
+                    <div
+                        id="panelCartitas"
+                        class="panel-cartitas"
+                    >
 
-        <div>
-            <h3>
-                Cartitas
-            </h3>
-            <p>
-                palabras que queremos guardar
-            </p>
-        </div>
-    </div>
+                        <div class="chat-encabezado">
 
-    <!-- ESCRIBIR CARTITA -->
+                            <div class="chat-avatar">
+                                💌
+                            </div>
 
-    <div class="cartita-escribir">
+                            <div>
+                                <h3>
+                                    Cartitas
+                                </h3>
 
-        <div class="cartita-escribir-titulo">
-            <span>♡</span>
-            <div>
-                <h4 id="destinatarioCartita">
-                    Escribe algo para el amor de tu vida
-                </h4>
-                <p>
-                    Una pequeña carta para guardar.
-                </p>
-            </div>
-        </div>
+                                <p>
+                                    palabras que queremos guardar
+                                </p>
+                            </div>
 
-        <textarea
-            id="contenidoCartita"
-            class="contenido-cartita"
-            placeholder="Escribe aquí lo que quieras decirme..."
-        ></textarea>
-
-        <div class="cartita-firma">
-            <span>
-                Con cariño,
-            </span>
-
-            <strong id="firmaCartita">
-                ...
-            </strong>
-        </div>
-
-        <button
-            id="btnGuardarCartita"
-            class="boton-cartita"
-            type="button"
-        >
-            💌 Guardar cartita
-        </button>
-
-        <div
-            id="mensajeCartita"
-            class="mensaje-cartita"
-        ></div>
-
-    </div>
-
-    <!-- HISTORIAL -->
-
-    <div class="historial-cartitas">
-
-        <div class="historial-cartitas-titulo">
-            <span>📖</span>
-
-            <div>
-                <h4>
-                    Nuestras cartitas
-                </h4>
-
-                <p>
-                    palabras que decidimos guardar
-                </p>
-            </div>
-        </div>
-
-        <!-- SELECCIONAR FECHA -->
-
-        <div class="selector-fecha-cartitas">
-
-            <label for="fechaCartitas">
-                Buscar por fecha
-            </label>
-
-            <input
-                type="date"
-                id="fechaCartitas"
-            >
-
-        </div>
-
-        <!-- FECHAS CON CARTITAS -->
-
-        <div
-            id="listaFechasCartitas"
-            class="lista-fechas-cartitas"
-        ></div>
-
-        <!-- CARTITAS DE LA FECHA -->
-
-        <div
-            id="listaCartitas"
-            class="lista-cartitas"
-        >
-            <p class="sin-cartitas">
-                Todavía no hay cartitas guardadas.
-            </p>
-        </div>
-
-    </div>
-
-</div>
+                        </div>
 
 
-            <!-- =========================
-                 NAVEGACIÓN
-            ========================== -->
+                        <!-- ESCRIBIR CARTITA -->
 
-            <nav class="navegacion">
+                        <div class="cartita-escribir">
 
+                            <div class="cartita-escribir-titulo">
+
+                                <span>♡</span>
+
+                                <div>
+
+                                    <h4 id="destinatarioCartita">
+                                        Escribe algo para el amor de tu vida
+                                    </h4>
+
+                                    <p>
+                                        Una pequeña carta para guardar.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <textarea
+                                id="contenidoCartita"
+                                class="contenido-cartita"
+                                placeholder="Escribe aquí lo que quieras decirme..."
+                            ></textarea>
+
+
+                            <div class="cartita-firma">
+
+                                <span>
+                                    Con cariño,
+                                </span>
+
+                                <strong id="firmaCartita">
+                                    ...
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                id="btnGuardarCartita"
+                                class="boton-cartita"
+                                type="button"
+                            >
+                                💌 Guardar cartita
+                            </button>
+
+
+                            <div
+                                id="mensajeCartita"
+                                class="mensaje-cartita"
+                            ></div>
+
+                        </div>
+
+
+
+                        <!-- HISTORIAL CARTITAS -->
+
+                        <div class="historial-cartitas">
+
+                            <div class="historial-cartitas-titulo">
+
+                                <span>📖</span>
+
+                                <div>
+
+                                    <h4>
+                                        Nuestras cartitas
+                                    </h4>
+
+                                    <p>
+                                        palabras que decidimos guardar
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="selector-fecha-cartitas">
+
+                                <label for="fechaCartitas">
+                                    Buscar por fecha
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="fechaCartitas"
+                                >
+
+                            </div>
+
+
+                            <div
+                                id="listaFechasCartitas"
+                                class="lista-fechas-cartitas"
+                            ></div>
+
+
+                            <div
+                                id="listaCartitas"
+                                class="lista-cartitas"
+                            >
+
+                                <p class="sin-cartitas">
+                                    Todavía no hay cartitas guardadas.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         AUDIOS PARA TI
+                    ========================== -->
+
+                    <button
+                        id="btnAudios"
+                        class="apartado apartado-chat"
+                        type="button"
+                    >
+
+                        <span class="apartado-icono">
+                            🎙️
+                        </span>
+
+
+                        <span class="apartado-texto">
+
+                            <strong>
+                                Audios para ti
+                            </strong>
+
+                            <small>
+                                nuestras voces, siempre cerquita
+                            </small>
+
+                        </span>
+
+
+                        <span class="apartado-corazon">
+                            ♡
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- PANEL AUDIOS -->
+
+                    <div
+                        id="panelAudios"
+                        class="panel-audios"
+                    >
+
+                        <div class="chat-encabezado">
+
+                            <div class="chat-avatar">
+                                🎙️
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Audios para ti
+                                </h3>
+
+                                <p>
+                                    pequeños mensajes de voz ♡
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- GRABAR AUDIO -->
+
+                        <div class="audio-grabador">
+
+                            <div class="audio-grabador-titulo">
+
+                                <span>
+                                    ♡
+                                </span>
+
+                                <div>
+
+                                    <h4>
+                                        Déjame escucharte
+                                    </h4>
+
+                                    <p>
+                                        Graba un mensaje para el otro.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                id="estadoGrabacion"
+                                class="estado-grabacion"
+                            >
+                                Listos para grabar ♡
+                            </div>
+
+
+                            <div class="audio-controles">
+
+                                <button
+                                    id="btnGrabarAudio"
+                                    class="boton-audio"
+                                    type="button"
+                                >
+                                    🎙️ Grabar audio
+                                </button>
+
+
+                                <button
+                                    id="btnDetenerAudio"
+                                    class="boton-audio boton-detener-audio"
+                                    type="button"
+                                    disabled
+                                >
+                                    ■ Detener
+                                </button>
+
+                            </div>
+
+
+                            <div
+                                id="mensajeAudio"
+                                class="mensaje-audio"
+                            ></div>
+
+                        </div>
+
+
+
+                        <!-- HISTORIAL DE AUDIOS -->
+
+                        <div class="historial-audios">
+
+                            <div class="historial-audios-titulo">
+
+                                <span>
+                                    📖
+                                </span>
+
+                                <div>
+
+                                    <h4>
+                                        Nuestras voces
+                                    </h4>
+
+                                    <p>
+                                        mensajes que queremos conservar
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- BUSCAR POR FECHA -->
+
+                            <div class="selector-fecha-audios">
+
+                                <label for="fechaAudios">
+                                    Buscar por fecha
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="fechaAudios"
+                                >
+
+                            </div>
+
+
+                            <div
+                                id="listaFechasAudios"
+                                class="lista-fechas-audios"
+                            ></div>
+
+
+                            <div
+                                id="listaAudios"
+                                class="lista-audios"
+                            >
+
+                                <p class="sin-audios">
+                                    Todavía no hay audios guardados.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- =========================
+                     NAVEGACIÓN
+                ========================== -->
+
+                <nav class="navegacion">
+
+
+                    <button
+                        id="navInicio"
+                        class="nav-item"
+                        type="button"
+                    >
+
+                        <span>
+                            🏠
+                        </span>
+
+                        <small>
+                            Inicio
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        id="navNosotros"
+                        class="nav-item activo"
+                        type="button"
+                    >
+
+                        <span>
+                            💌
+                        </span>
+
+                        <small>
+                            Nosotros
+                        </small>
+
+                    </button>
+
+
+                </nav>
+
+
+
+                <!-- CERRAR SESIÓN -->
 
                 <button
-                    id="navInicio"
-                    class="nav-item"
+                    id="btnLogout"
+                    class="boton-logout"
                     type="button"
                 >
-
-                    <span>
-                        🏠
-                    </span>
-
-                    <small>
-                        Inicio
-                    </small>
-
+                    Cerrar sesión
                 </button>
 
 
-                <button
-                    id="navNosotros"
-                    class="nav-item activo"
-                    type="button"
-                >
-
-                    <span>
-                        💌
-                    </span>
-
-                    <small>
-                        Nosotros
-                    </small>
-
-                </button>
-
-
-            </nav>
-
-
-
-            <!-- CERRAR SESIÓN -->
-
-            <button
-                id="btnLogout"
-                class="boton-logout"
-                type="button"
-            >
-                Cerrar sesión
-            </button>
-
+            </section>
 
         </section>
 
