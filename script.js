@@ -29,9 +29,7 @@ const usuarioActual = document.getElementById("usuarioActual");
 // RECUERDOS
 // ==============================
 
-const panelRecuerdos =
-    document.getElementById("panelRecuerdos");
-
+const panelRecuerdos = document.getElementById("panelRecuerdos");
 const fotoRecuerdo = document.getElementById("fotoRecuerdo");
 const textoRecuerdo = document.getElementById("textoRecuerdo");
 const btnSubirRecuerdo = document.getElementById("btnSubirRecuerdo");
@@ -43,110 +41,54 @@ const listaRecuerdos = document.getElementById("listaRecuerdos");
 // TE EXTRAÑÉ
 // ==============================
 
-const btnExtrane =
-    document.getElementById("btnExtrane");
-
-const panelExtrane =
-    document.getElementById("panelExtrane");
-
-const btnRegistrarExtrane =
-    document.getElementById("btnRegistrarExtrane");
-
-const mensajeExtrane =
-    document.getElementById("mensajeExtrane");
-
-const listaHistorialExtrane =
-    document.getElementById("listaHistorialExtrane");
+const btnExtrane = document.getElementById("btnExtrane");
+const panelExtrane = document.getElementById("panelExtrane");
+const btnRegistrarExtrane = document.getElementById("btnRegistrarExtrane");
+const mensajeExtrane = document.getElementById("mensajeExtrane");
+const listaHistorialExtrane = document.getElementById("listaHistorialExtrane");
 
 
 // ==============================
 // DISCUSIONES
 // ==============================
 
-const btnRegistro =
-    document.getElementById("btnRegistro");
-
-const panelRegistro =
-    document.getElementById("panelRegistro");
-
-const btnDiscutimos =
-    document.getElementById("btnDiscutimos");
-
-const saldoRegistro =
-    document.getElementById("saldoRegistro");
-
-const detalleSaldo =
-    document.getElementById("detalleSaldo");
-
-const listaHistorial =
-    document.getElementById("listaHistorial");
+const btnRegistro = document.getElementById("btnRegistro");
+const panelRegistro = document.getElementById("panelRegistro");
+const btnDiscutimos = document.getElementById("btnDiscutimos");
+const saldoRegistro = document.getElementById("saldoRegistro");
+const detalleSaldo = document.getElementById("detalleSaldo");
+const listaHistorial = document.getElementById("listaHistorial");
 
 
 // ==============================
 // CARTITAS
 // ==============================
 
-const btnCartitas =
-    document.getElementById("btnCartitas");
-
-const panelCartitas =
-    document.getElementById("panelCartitas");
-
-const contenidoCartita =
-    document.getElementById("contenidoCartita");
-
-const firmaCartita =
-    document.getElementById("firmaCartita");
-
-const destinatarioCartita =
-    document.getElementById("destinatarioCartita");
-
-const btnGuardarCartita =
-    document.getElementById("btnGuardarCartita");
-
-const mensajeCartita =
-    document.getElementById("mensajeCartita");
-
-const fechaCartitas =
-    document.getElementById("fechaCartitas");
-
-const listaFechasCartitas =
-    document.getElementById("listaFechasCartitas");
-
-const listaCartitas =
-    document.getElementById("listaCartitas");
+const btnCartitas = document.getElementById("btnCartitas");
+const panelCartitas = document.getElementById("panelCartitas");
+const contenidoCartita = document.getElementById("contenidoCartita");
+const firmaCartita = document.getElementById("firmaCartita");
+const destinatarioCartita = document.getElementById("destinatarioCartita");
+const btnGuardarCartita = document.getElementById("btnGuardarCartita");
+const mensajeCartita = document.getElementById("mensajeCartita");
+const fechaCartitas = document.getElementById("fechaCartitas");
+const listaFechasCartitas = document.getElementById("listaFechasCartitas");
+const listaCartitas = document.getElementById("listaCartitas");
 
 
 // ==============================
 // AUDIOS
 // ==============================
 
-const btnAudios =
-    document.getElementById("btnAudios");
-
-const panelAudios =
-    document.getElementById("panelAudios");
-
-const btnGrabarAudio =
-    document.getElementById("btnGrabarAudio");
-
-const btnDetenerAudio =
-    document.getElementById("btnDetenerAudio");
-
-const estadoGrabacion =
-    document.getElementById("estadoGrabacion");
-
-const mensajeAudio =
-    document.getElementById("mensajeAudio");
-
-const fechaAudios =
-    document.getElementById("fechaAudios");
-
-const listaFechasAudios =
-    document.getElementById("listaFechasAudios");
-
-const listaAudios =
-    document.getElementById("listaAudios");
+const btnAudios = document.getElementById("btnAudios");
+const panelAudios = document.getElementById("panelAudios");
+const btnGrabarAudio = document.getElementById("btnGrabarAudio");
+const btnDetenerAudio = document.getElementById("btnDetenerAudio");
+const estadoGrabacion = document.getElementById("estadoGrabacion");
+const mensajeAudio = document.getElementById("mensajeAudio");
+const fechaAudios = document.getElementById("fechaAudios");
+const listaFechasAudios = document.getElementById("listaFechasAudios");
+const listaAudios = document.getElementById("listaAudios");
 
 
 // Variables de grabación
@@ -155,9 +97,6 @@ let grabadoraAudio = null;
 let fragmentosAudio = [];
 let flujoMicrofono = null;
 
-
-// Almacena los audios cargados
-
 let audiosCargados = [];
 
 
@@ -165,11 +104,8 @@ let audiosCargados = [];
 // NAVEGACIÓN
 // ==============================
 
-const navInicio =
-    document.getElementById("navInicio");
-
-const navNosotros =
-    document.getElementById("navNosotros");
+const navInicio = document.getElementById("navInicio");
+const navNosotros = document.getElementById("navNosotros");
 
 
 // ==============================
@@ -225,26 +161,19 @@ function formatearFecha(fecha) {
 
 async function cargarSaldo() {
 
-    const { data, error } =
-        await supabaseClient
-            .from("discusiones")
-            .select("id");
+    const { data, error } = await supabaseClient
+        .from("discusiones")
+        .select("id");
 
     if (error) {
-
-        console.error(
-            "Error cargando saldo:",
-            error
-        );
-
+        console.error("Error cargando saldo:", error);
         return;
     }
 
     const cantidad = data.length;
     const total = cantidad * 2;
 
-    saldoRegistro.textContent =
-        `S/ ${total}.00`;
+    saldoRegistro.textContent = `S/ ${total}.00`;
 
     detalleSaldo.textContent =
         `Ray: S/ ${cantidad}.00 · Yandhira: S/ ${cantidad}.00`;
@@ -257,35 +186,22 @@ async function cargarSaldo() {
 
 async function cargarHistorial() {
 
-    const { data, error } =
-        await supabaseClient
-            .from("discusiones")
-            .select("id, registrado_por, created_at")
-            .order(
-                "created_at",
-                {
-                    ascending: false
-                }
-            );
+    const { data, error } = await supabaseClient
+        .from("discusiones")
+        .select("id, registrado_por, created_at")
+        .order("created_at", { ascending: false });
 
     if (error) {
-
-        console.error(
-            "Error cargando historial:",
-            error
-        );
-
+        console.error("Error cargando historial:", error);
         return;
     }
 
     if (data.length === 0) {
-
         listaHistorial.innerHTML = `
             <p class="sin-registros">
                 Todavía no hay discusiones registradas.
             </p>
         `;
-
         return;
     }
 
@@ -295,28 +211,24 @@ async function cargarHistorial() {
 
         const fecha = new Date(registro.created_at);
 
-        const fechaFormateada =
-            fecha.toLocaleDateString(
-                "es-PE",
-                {
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric"
-                }
-            );
+        const fechaFormateada = fecha.toLocaleDateString(
+            "es-PE",
+            {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }
+        );
 
-        const horaFormateada =
-            fecha.toLocaleTimeString(
-                "es-PE",
-                {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                }
-            );
+        const horaFormateada = fecha.toLocaleTimeString(
+            "es-PE",
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
 
-        const elemento =
-            document.createElement("div");
-
+        const elemento = document.createElement("div");
         elemento.className = "registro-item";
 
         const titulo = document.createElement("strong");
@@ -352,35 +264,22 @@ async function cargarRegistro() {
 
 async function cargarHistorialExtrane() {
 
-    const { data, error } =
-        await supabaseClient
-            .from("extrane")
-            .select("id, registrado_por, fecha, cantidad")
-            .order(
-                "fecha",
-                {
-                    ascending: false
-                }
-            );
+    const { data, error } = await supabaseClient
+        .from("extrane")
+        .select("id, registrado_por, fecha, cantidad")
+        .order("fecha", { ascending: false });
 
     if (error) {
-
-        console.error(
-            "Error cargando historial de Te extrañé:",
-            error
-        );
-
+        console.error("Error cargando historial de Te extrañé:", error);
         return;
     }
 
     if (!data || data.length === 0) {
-
         listaHistorialExtrane.innerHTML = `
             <p class="sin-historial-extrane">
                 Todavía no hay registros.
             </p>
         `;
-
         return;
     }
 
@@ -389,41 +288,24 @@ async function cargarHistorialExtrane() {
     data.forEach(function (registro) {
 
         const partes = registro.fecha.split("-");
-        const fecha =
-            `${partes[2]}/${partes[1]}/${partes[0]}`;
+        const fecha = `${partes[2]}/${partes[1]}/${partes[0]}`;
 
-        const elemento =
-            document.createElement("div");
+        const elemento = document.createElement("div");
+        elemento.className = "historial-extrane-item";
 
-        elemento.className =
-            "historial-extrane-item";
+        const persona = document.createElement("div");
+        persona.className = "historial-extrane-persona";
 
-        const persona =
-            document.createElement("div");
-
-        persona.className =
-            "historial-extrane-persona";
-
-        const corazon =
-            document.createElement("span");
-
-        corazon.className =
-            "historial-extrane-corazon";
-
+        const corazon = document.createElement("span");
+        corazon.className = "historial-extrane-corazon";
         corazon.textContent = "❤️";
 
-        const informacion =
-            document.createElement("div");
+        const informacion = document.createElement("div");
 
-        const nombre =
-            document.createElement("strong");
+        const nombre = document.createElement("strong");
+        nombre.textContent = registro.registrado_por;
 
-        nombre.textContent =
-            registro.registrado_por;
-
-        const fechaTexto =
-            document.createElement("small");
-
+        const fechaTexto = document.createElement("small");
         fechaTexto.textContent = fecha;
 
         informacion.appendChild(nombre);
@@ -432,11 +314,8 @@ async function cargarHistorialExtrane() {
         persona.appendChild(corazon);
         persona.appendChild(informacion);
 
-        const cantidad =
-            document.createElement("strong");
-
-        cantidad.className =
-            "historial-extrane-cantidad";
+        const cantidad = document.createElement("strong");
+        cantidad.className = "historial-extrane-cantidad";
 
         cantidad.textContent =
             `${registro.cantidad} ${
@@ -457,24 +336,13 @@ async function cargarHistorialExtrane() {
 
 async function cargarCartitas() {
 
-    const { data, error } =
-        await supabaseClient
-            .from("cartitas")
-            .select("id, firmado_por, contenido, created_at")
-            .order(
-                "created_at",
-                {
-                    ascending: false
-                }
-            );
+    const { data, error } = await supabaseClient
+        .from("cartitas")
+        .select("id, firmado_por, contenido, created_at")
+        .order("created_at", { ascending: false });
 
     if (error) {
-
-        console.error(
-            "Error cargando cartitas:",
-            error
-        );
-
+        console.error("Error cargando cartitas:", error);
         return;
     }
 
@@ -487,7 +355,6 @@ async function cargarCartitas() {
         `;
 
         listaFechasCartitas.innerHTML = "";
-
         return;
     }
 
@@ -495,8 +362,7 @@ async function cargarCartitas() {
 
     data.forEach(function (cartita) {
 
-        const fecha =
-            obtenerFechaLima(cartita.created_at);
+        const fecha = obtenerFechaLima(cartita.created_at);
 
         if (!fechas.includes(fecha)) {
             fechas.push(fecha);
@@ -507,33 +373,23 @@ async function cargarCartitas() {
 
     fechas.forEach(function (fecha) {
 
-        const boton =
-            document.createElement("button");
+        const boton = document.createElement("button");
 
         boton.type = "button";
         boton.className = "fecha-cartita";
         boton.textContent = formatearFecha(fecha);
 
-        boton.addEventListener(
-            "click",
-            function () {
+        boton.addEventListener("click", function () {
 
-                fechaCartitas.value = fecha;
+            fechaCartitas.value = fecha;
 
-                mostrarCartitasPorFecha(
-                    data,
-                    fecha
-                );
-            }
-        );
+            mostrarCartitasPorFecha(data, fecha);
+        });
 
         listaFechasCartitas.appendChild(boton);
     });
 
-    mostrarCartitasPorFecha(
-        data,
-        fechas[0]
-    );
+    mostrarCartitasPorFecha(data, fechas[0]);
 }
 
 
@@ -541,19 +397,12 @@ async function cargarCartitas() {
 // MOSTRAR CARTITAS POR FECHA
 // ==============================
 
-function mostrarCartitasPorFecha(
-    cartitas,
-    fechaSeleccionada
-) {
+function mostrarCartitasPorFecha(cartitas, fechaSeleccionada) {
 
-    const cartitasDelDia =
-        cartitas.filter(function (cartita) {
+    const cartitasDelDia = cartitas.filter(function (cartita) {
 
-            return (
-                obtenerFechaLima(cartita.created_at) ===
-                fechaSeleccionada
-            );
-        });
+        return obtenerFechaLima(cartita.created_at) === fechaSeleccionada;
+    });
 
     if (cartitasDelDia.length === 0) {
 
@@ -572,54 +421,38 @@ function mostrarCartitasPorFecha(
 
         const fecha = new Date(cartita.created_at);
 
-        const hora =
-            fecha.toLocaleTimeString(
-                "es-PE",
-                {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                }
-            );
+        const hora = fecha.toLocaleTimeString(
+            "es-PE",
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
 
-        const elemento =
-            document.createElement("div");
-
+        const elemento = document.createElement("div");
         elemento.className = "cartita-item";
 
-        const corazon =
-            document.createElement("div");
-
+        const corazon = document.createElement("div");
         corazon.className = "cartita-item-corazon";
         corazon.textContent = "♡";
 
-        const contenido =
-            document.createElement("div");
+        const contenido = document.createElement("div");
+        contenido.className = "cartita-item-contenido";
 
-        contenido.className =
-            "cartita-item-contenido";
-
-        const texto =
-            document.createElement("p");
-
+        const texto = document.createElement("p");
         texto.className = "cartita-texto";
         texto.textContent = cartita.contenido;
 
-        const firma =
-            document.createElement("div");
-
+        const firma = document.createElement("div");
         firma.className = "cartita-item-firma";
         firma.textContent = "Con cariño, ";
 
-        const nombre =
-            document.createElement("strong");
-
+        const nombre = document.createElement("strong");
         nombre.textContent = cartita.firmado_por;
 
         firma.appendChild(nombre);
 
-        const horaTexto =
-            document.createElement("small");
-
+        const horaTexto = document.createElement("small");
         horaTexto.className = "cartita-item-hora";
         horaTexto.textContent = hora;
 
@@ -635,229 +468,421 @@ function mostrarCartitasPorFecha(
 }
 
 
-// ==============================
-// NUESTROS RECUERDOS - CARGAR GALERÍA
-// ==============================
+// ==================================================
+// RECUERDOS - CARGAR Y MOSTRAR GALERÍA
+// ==================================================
 
 async function cargarRecuerdos() {
 
     listaRecuerdos.innerHTML = `
-        <p class="sin-recuerdos">Cargando nuestros recuerdos... ♡</p>
+        <p class="sin-recuerdos">
+            Cargando nuestros recuerdos... ♡
+        </p>
     `;
 
-    const { data, error } = await supabaseClient
-        .from("recuerdos")
-        .select("id, user_id, nombre, storage_path, descripcion, created_at")
-        .order("created_at", { ascending: false });
+    try {
 
-    if (error) {
-        console.error("Error cargando recuerdos:", error);
-        listaRecuerdos.innerHTML = `
-            <p class="sin-recuerdos">No se pudieron cargar los recuerdos.</p>
-        `;
-        return;
-    }
+        // Obtener recuerdos registrados en la tabla.
 
-    if (!data || data.length === 0) {
-        listaRecuerdos.innerHTML = `
-            <div class="recuerdo-vacio">
-                <div class="recuerdo-vacio-icono">♡</div>
-                <h3>Todavía no tenemos recuerdos guardados</h3>
-                <p>Aquí iremos guardando nuestras fotos, momentos y recuerdos juntos.</p>
-            </div>
-        `;
-        return;
-    }
-
-    const { data: authData } = await supabaseClient.auth.getUser();
-    const usuario = authData.user;
-
-    listaRecuerdos.innerHTML = "";
-
-    for (const recuerdo of data) {
-
-        const { data: archivo, error: errorUrl } = await supabaseClient
-            .storage
+        const { data, error } = await supabaseClient
             .from("recuerdos")
-            .createSignedUrl(recuerdo.storage_path, 3600);
+            .select("id, user_id, nombre, storage_path, descripcion, created_at")
+            .order("created_at", { ascending: false });
 
-        if (errorUrl) {
-            console.error("Error obteniendo fotografía:", errorUrl);
-            continue;
+        if (error) {
+            throw error;
         }
 
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "recuerdo-tarjeta";
+        if (!data || data.length === 0) {
 
-        const imagen = document.createElement("img");
-        imagen.className = "recuerdo-foto";
-        imagen.src = archivo.signedUrl;
-        imagen.alt = recuerdo.descripcion || "Nuestro recuerdo";
-        imagen.loading = "lazy";
+            listaRecuerdos.innerHTML = `
+                <div class="recuerdo-vacio">
+                    <div class="recuerdo-vacio-icono">♡</div>
+                    <h3>Todavía no tenemos recuerdos guardados</h3>
+                    <p>Aquí iremos guardando nuestras fotos, momentos y recuerdos juntos.</p>
+                </div>
+            `;
 
-        const pie = document.createElement("div");
-        pie.className = "recuerdo-pie";
+            return true;
+        }
 
-        const descripcion = document.createElement("p");
-        descripcion.className = "recuerdo-descripcion";
-        descripcion.textContent = recuerdo.descripcion || "Un momento para recordar. ♡";
+        const { data: authData, error: errorUsuario } =
+            await supabaseClient.auth.getUser();
 
-        const informacion = document.createElement("small");
-        const fecha = new Date(recuerdo.created_at);
-        const fechaTexto = fecha.toLocaleDateString("es-PE", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric",
-            timeZone: "America/Lima"
-        });
-        informacion.textContent = `Guardado por ${recuerdo.nombre} · ${fechaTexto}`;
+        if (errorUsuario) {
+            throw errorUsuario;
+        }
 
-        pie.appendChild(descripcion);
-        pie.appendChild(informacion);
+        const usuario = authData.user;
 
-        tarjeta.appendChild(imagen);
-        tarjeta.appendChild(pie);
+        listaRecuerdos.innerHTML = "";
 
-        // Cada persona puede eliminar los recuerdos que ella misma subió.
-        if (usuario && usuario.id === recuerdo.user_id) {
-            const eliminar = document.createElement("button");
-            eliminar.type = "button";
-            eliminar.className = "btn-eliminar-recuerdo";
-            eliminar.textContent = "Eliminar";
-            eliminar.addEventListener("click", async function () {
-                const confirmar = confirm("¿Quieres eliminar este recuerdo?");
-                if (!confirmar) return;
+        let recuerdosMostrados = 0;
 
-                eliminar.disabled = true;
+        for (const recuerdo of data) {
 
-                const { error: errorArchivo } = await supabaseClient
+            // Obtener URL temporal para visualizar la imagen privada.
+
+            const { data: archivo, error: errorUrl } =
+                await supabaseClient
                     .storage
                     .from("recuerdos")
-                    .remove([recuerdo.storage_path]);
+                    .createSignedUrl(recuerdo.storage_path, 3600);
 
-                if (errorArchivo) {
-                    console.error("Error eliminando fotografía:", errorArchivo);
-                    mensajeRecuerdo.textContent = "No se pudo eliminar la fotografía.";
-                    eliminar.disabled = false;
-                    return;
-                }
+            if (errorUrl || !archivo || !archivo.signedUrl) {
 
-                const { error: errorRegistro } = await supabaseClient
-                    .from("recuerdos")
-                    .delete()
-                    .eq("id", recuerdo.id);
+                console.error(
+                    "Error obteniendo fotografía:",
+                    errorUrl
+                );
 
-                if (errorRegistro) {
-                    console.error("Error eliminando recuerdo:", errorRegistro);
-                    mensajeRecuerdo.textContent = "La foto se quitó del almacenamiento, pero no se pudo borrar su registro.";
-                    eliminar.disabled = false;
-                    return;
-                }
+                continue;
+            }
 
-                mensajeRecuerdo.textContent = "Recuerdo eliminado.";
-                await cargarRecuerdos();
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "recuerdo-tarjeta";
+
+            const imagen = document.createElement("img");
+
+            imagen.className = "recuerdo-foto";
+            imagen.src = archivo.signedUrl;
+            imagen.alt = recuerdo.descripcion || "Nuestro recuerdo";
+            imagen.loading = "lazy";
+
+            imagen.addEventListener("error", function () {
+
+                console.error(
+                    "No se pudo visualizar la imagen:",
+                    recuerdo.storage_path
+                );
+
+                imagen.alt = "No se pudo cargar esta fotografía.";
             });
 
-            pie.appendChild(eliminar);
+            const pie = document.createElement("div");
+            pie.className = "recuerdo-pie";
+
+            const descripcion = document.createElement("p");
+            descripcion.className = "recuerdo-descripcion";
+
+            descripcion.textContent =
+                recuerdo.descripcion || "Un momento para recordar. ♡";
+
+            const informacion = document.createElement("small");
+
+            const fecha = new Date(recuerdo.created_at);
+
+            const fechaTexto = fecha.toLocaleDateString(
+                "es-PE",
+                {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "America/Lima"
+                }
+            );
+
+            informacion.textContent =
+                `Guardado por ${recuerdo.nombre} · ${fechaTexto}`;
+
+            pie.appendChild(descripcion);
+            pie.appendChild(informacion);
+
+            tarjeta.appendChild(imagen);
+            tarjeta.appendChild(pie);
+
+            // Permitir eliminar los recuerdos propios.
+
+            if (usuario && usuario.id === recuerdo.user_id) {
+
+                const eliminar = document.createElement("button");
+
+                eliminar.type = "button";
+                eliminar.className = "btn-eliminar-recuerdo";
+                eliminar.textContent = "Eliminar";
+
+                eliminar.addEventListener("click", async function () {
+
+                    const confirmar = confirm(
+                        "¿Quieres eliminar este recuerdo?"
+                    );
+
+                    if (!confirmar) {
+                        return;
+                    }
+
+                    eliminar.disabled = true;
+                    eliminar.textContent = "Eliminando...";
+
+                    try {
+
+                        const { error: errorArchivo } =
+                            await supabaseClient
+                                .storage
+                                .from("recuerdos")
+                                .remove([recuerdo.storage_path]);
+
+                        if (errorArchivo) {
+                            throw errorArchivo;
+                        }
+
+                        const { error: errorRegistro } =
+                            await supabaseClient
+                                .from("recuerdos")
+                                .delete()
+                                .eq("id", recuerdo.id);
+
+                        if (errorRegistro) {
+                            throw errorRegistro;
+                        }
+
+                        mensajeRecuerdo.textContent =
+                            "Recuerdo eliminado correctamente. ♡";
+
+                        await cargarRecuerdos();
+
+                    } catch (error) {
+
+                        console.error(
+                            "Error eliminando recuerdo:",
+                            error
+                        );
+
+                        mensajeRecuerdo.textContent =
+                            "No se pudo eliminar: " + error.message;
+
+                        eliminar.disabled = false;
+                        eliminar.textContent = "Eliminar";
+                    }
+                });
+
+                pie.appendChild(eliminar);
+            }
+
+            listaRecuerdos.appendChild(tarjeta);
+
+            recuerdosMostrados++;
         }
 
-        listaRecuerdos.appendChild(tarjeta);
-    }
+        if (recuerdosMostrados === 0) {
 
-    if (!listaRecuerdos.children.length) {
+            listaRecuerdos.innerHTML = `
+                <p class="sin-recuerdos">
+                    Hay recuerdos registrados, pero no se pudieron visualizar sus fotografías. Revisa el Storage de Supabase.
+                </p>
+            `;
+
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Error cargando recuerdos:", error);
+
         listaRecuerdos.innerHTML = `
-            <p class="sin-recuerdos">No se pudieron mostrar las fotografías.</p>
+            <p class="sin-recuerdos">
+                No se pudieron cargar los recuerdos: ${error.message}
+            </p>
         `;
+
+        return false;
     }
 }
 
 
-// ==============================
-// NUESTROS RECUERDOS - SUBIR FOTO
-// ==============================
+// ==================================================
+// RECUERDOS - SUBIR FOTOGRAFÍA
+// ==================================================
 
 btnSubirRecuerdo.addEventListener("click", async function () {
 
     const archivo = fotoRecuerdo.files[0];
     const descripcion = textoRecuerdo.value.trim();
 
+    // Comprobar selección.
+
     if (!archivo) {
-        mensajeRecuerdo.textContent = "Primero selecciona una fotografía. ♡";
+
+        mensajeRecuerdo.textContent =
+            "Primero selecciona una fotografía. ♡";
+
         return;
     }
 
-    const tiposPermitidos = ["image/jpeg", "image/png", "image/webp"];
+    // Validar formato.
+
+    const tiposPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
 
     if (!tiposPermitidos.includes(archivo.type)) {
-        mensajeRecuerdo.textContent = "Usa una imagen JPG, PNG o WEBP.";
+
+        mensajeRecuerdo.textContent =
+            "Usa una imagen JPG, PNG o WEBP.";
+
         return;
     }
+
+    // Validar tamaño máximo.
 
     if (archivo.size > 8 * 1024 * 1024) {
-        mensajeRecuerdo.textContent = "La fotografía debe pesar menos de 8 MB.";
+
+        mensajeRecuerdo.textContent =
+            "La fotografía debe pesar menos de 8 MB.";
+
         return;
     }
-
-    const { data: authData, error: errorUsuario } = await supabaseClient.auth.getUser();
-    const user = authData?.user;
-
-    if (errorUsuario || !user) {
-        mensajeRecuerdo.textContent = "Debes iniciar sesión para guardar un recuerdo.";
-        return;
-    }
-
-    const nombre = obtenerNombre(user);
-    const extension = archivo.type === "image/png"
-        ? "png"
-        : archivo.type === "image/webp" ? "webp" : "jpg";
-
-    const rutaArchivo = `${user.id}/${crypto.randomUUID()}.${extension}`;
 
     btnSubirRecuerdo.disabled = true;
-    mensajeRecuerdo.textContent = "Subiendo nuestra fotografía... ♡";
 
-    const { error: errorSubida } = await supabaseClient
-        .storage
-        .from("recuerdos")
-        .upload(rutaArchivo, archivo, {
-            contentType: archivo.type,
-            upsert: false
-        });
+    try {
 
-    if (errorSubida) {
-        console.error("Error subiendo recuerdo:", errorSubida);
-        mensajeRecuerdo.textContent = "No se pudo subir la fotografía. Revisa la configuración de Supabase.";
+        mensajeRecuerdo.textContent =
+            "Comprobando tu sesión... ♡";
+
+        // Comprobar usuario autenticado.
+
+        const { data: authData, error: errorUsuario } =
+            await supabaseClient.auth.getUser();
+
+        if (errorUsuario) {
+            throw errorUsuario;
+        }
+
+        const user = authData.user;
+
+        if (!user) {
+
+            throw new Error(
+                "Debes iniciar sesión para guardar un recuerdo."
+            );
+        }
+
+        const nombre = obtenerNombre(user);
+
+        // Obtener extensión.
+
+        const extension = archivo.type === "image/png"
+            ? "png"
+            : archivo.type === "image/webp"
+                ? "webp"
+                : "jpg";
+
+        // Crear identificador único.
+        // Se incluye una alternativa por si randomUUID no está disponible.
+
+        const identificador = window.crypto &&
+            typeof window.crypto.randomUUID === "function"
+                ? window.crypto.randomUUID()
+                : Date.now().toString(36) +
+                  Math.random().toString(36).substring(2);
+
+        const rutaArchivo =
+            `${user.id}/${identificador}.${extension}`;
+
+        // SUBIR FOTOGRAFÍA AL STORAGE.
+
+        mensajeRecuerdo.textContent =
+            "Subiendo nuestra fotografía... ♡";
+
+        console.log("Iniciando subida:", rutaArchivo);
+
+        const { data: archivoSubido, error: errorSubida } =
+            await supabaseClient
+                .storage
+                .from("recuerdos")
+                .upload(
+                    rutaArchivo,
+                    archivo,
+                    {
+                        contentType: archivo.type,
+                        upsert: false
+                    }
+                );
+
+        if (errorSubida) {
+            throw errorSubida;
+        }
+
+        console.log(
+            "Fotografía subida correctamente:",
+            archivoSubido
+        );
+
+        // REGISTRAR INFORMACIÓN EN LA TABLA.
+
+        mensajeRecuerdo.textContent =
+            "Guardando información del recuerdo... ♡";
+
+        const { error: errorRegistro } =
+            await supabaseClient
+                .from("recuerdos")
+                .insert({
+                    user_id: user.id,
+                    nombre: nombre,
+                    storage_path: rutaArchivo,
+                    descripcion: descripcion
+                });
+
+        if (errorRegistro) {
+
+            // Si falla el registro, intentar retirar el archivo subido.
+
+            const { error: errorLimpieza } =
+                await supabaseClient
+                    .storage
+                    .from("recuerdos")
+                    .remove([rutaArchivo]);
+
+            if (errorLimpieza) {
+                console.error(
+                    "No se pudo retirar el archivo después del error:",
+                    errorLimpieza
+                );
+            }
+
+            throw errorRegistro;
+        }
+
+        console.log("Recuerdo registrado correctamente en la tabla.");
+
+        // Limpiar formulario.
+
+        fotoRecuerdo.value = "";
+        textoRecuerdo.value = "";
+
+        mensajeRecuerdo.textContent =
+            "¡Nuestro recuerdo se guardó correctamente! ♡";
+
+        // Actualizar la galería.
+
+        const galeriaActualizada = await cargarRecuerdos();
+
+        if (!galeriaActualizada) {
+
+            mensajeRecuerdo.textContent =
+                "La fotografía se guardó, pero no se pudo actualizar la galería. Revisa la consola.";
+        }
+
+    } catch (error) {
+
+        console.error(
+            "ERROR COMPLETO AL GUARDAR EL RECUERDO:",
+            error
+        );
+
+        mensajeRecuerdo.textContent =
+            "No se pudo guardar: " +
+            (error.message || "Error desconocido.");
+
+    } finally {
+
         btnSubirRecuerdo.disabled = false;
-        return;
     }
-
-    const { error: errorRegistro } = await supabaseClient
-        .from("recuerdos")
-        .insert({
-            user_id: user.id,
-            nombre: nombre,
-            storage_path: rutaArchivo,
-            descripcion: descripcion
-        });
-
-    if (errorRegistro) {
-        console.error("Error guardando registro del recuerdo:", errorRegistro);
-
-        await supabaseClient.storage
-            .from("recuerdos")
-            .remove([rutaArchivo]);
-
-        mensajeRecuerdo.textContent = "La foto se subió, pero no se pudo guardar su información.";
-        btnSubirRecuerdo.disabled = false;
-        return;
-    }
-
-    fotoRecuerdo.value = "";
-    textoRecuerdo.value = "";
-    mensajeRecuerdo.textContent = "Nuestro recuerdo se guardó correctamente. ♡";
-
-    await cargarRecuerdos();
-    btnSubirRecuerdo.disabled = false;
 });
 
 
@@ -892,63 +917,49 @@ function mostrarAplicacion(user) {
 // GUARDAR CARTITA
 // ==============================
 
-btnGuardarCartita.addEventListener(
-    "click",
-    async function () {
+btnGuardarCartita.addEventListener("click", async function () {
 
-        const contenido =
-            contenidoCartita.value.trim();
+    const contenido = contenidoCartita.value.trim();
 
-        if (!contenido) {
+    if (!contenido) {
 
-            mensajeCartita.textContent =
-                "Escribe algo antes de guardar la cartita. ♡";
+        mensajeCartita.textContent =
+            "Escribe algo antes de guardar la cartita. ♡";
 
-            return;
+        return;
+    }
+
+    btnGuardarCartita.disabled = true;
+
+    mensajeCartita.textContent = "Guardando cartita...";
+
+    try {
+
+        const { data: authData, error: errorUsuario } =
+            await supabaseClient.auth.getUser();
+
+        if (errorUsuario) {
+            throw errorUsuario;
         }
 
-        btnGuardarCartita.disabled = true;
-        mensajeCartita.textContent =
-            "Guardando cartita...";
-
-        const {
-            data: { user }
-        } = await supabaseClient.auth.getUser();
+        const user = authData.user;
 
         if (!user) {
-
-            mensajeCartita.textContent =
-                "Debes iniciar sesión.";
-
-            btnGuardarCartita.disabled = false;
-
-            return;
+            throw new Error("Debes iniciar sesión.");
         }
 
         const nombre = obtenerNombre(user);
 
-        const { error } =
-            await supabaseClient
-                .from("cartitas")
-                .insert({
-                    user_id: user.id,
-                    firmado_por: nombre,
-                    contenido: contenido
-                });
+        const { error } = await supabaseClient
+            .from("cartitas")
+            .insert({
+                user_id: user.id,
+                firmado_por: nombre,
+                contenido: contenido
+            });
 
         if (error) {
-
-            console.error(
-                "Error guardando cartita:",
-                error
-            );
-
-            mensajeCartita.textContent =
-                "No se pudo guardar la cartita.";
-
-            btnGuardarCartita.disabled = false;
-
-            return;
+            throw error;
         }
 
         contenidoCartita.value = "";
@@ -958,9 +969,18 @@ btnGuardarCartita.addEventListener(
 
         await cargarCartitas();
 
+    } catch (error) {
+
+        console.error("Error guardando cartita:", error);
+
+        mensajeCartita.textContent =
+            "No se pudo guardar la cartita: " + error.message;
+
+    } finally {
+
         btnGuardarCartita.disabled = false;
     }
-);
+});
 
 
 // ==============================
@@ -975,23 +995,14 @@ async function cargarAudios() {
         </p>
     `;
 
-    const { data, error } =
-        await supabaseClient
-            .from("audios")
-            .select("id, user_id, nombre, storage_path, created_at")
-            .order(
-                "created_at",
-                {
-                    ascending: false
-                }
-            );
+    const { data, error } = await supabaseClient
+        .from("audios")
+        .select("id, user_id, nombre, storage_path, created_at")
+        .order("created_at", { ascending: false });
 
     if (error) {
 
-        console.error(
-            "Error cargando audios:",
-            error
-        );
+        console.error("Error cargando audios:", error);
 
         listaAudios.innerHTML = `
             <p class="sin-audios">
@@ -1022,8 +1033,7 @@ async function cargarAudios() {
 
     audiosCargados.forEach(function (audio) {
 
-        const fecha =
-            obtenerFechaLima(audio.created_at);
+        const fecha = obtenerFechaLima(audio.created_at);
 
         if (!fechas.includes(fecha)) {
             fechas.push(fecha);
@@ -1034,32 +1044,24 @@ async function cargarAudios() {
 
     fechas.forEach(function (fecha) {
 
-        const boton =
-            document.createElement("button");
+        const boton = document.createElement("button");
 
         boton.type = "button";
         boton.className = "fecha-cartita";
         boton.textContent = formatearFecha(fecha);
 
-        boton.addEventListener(
-            "click",
-            function () {
+        boton.addEventListener("click", function () {
 
-                fechaAudios.value = fecha;
+            fechaAudios.value = fecha;
 
-                mostrarAudiosPorFecha(
-                    audiosCargados,
-                    fecha
-                );
-            }
-        );
+            mostrarAudiosPorFecha(audiosCargados, fecha);
+        });
 
         listaFechasAudios.appendChild(boton);
     });
 
     const fechaSeleccionada =
-        fechaAudios.value &&
-        fechas.includes(fechaAudios.value)
+        fechaAudios.value && fechas.includes(fechaAudios.value)
             ? fechaAudios.value
             : fechas[0];
 
@@ -1076,19 +1078,12 @@ async function cargarAudios() {
 // MOSTRAR AUDIOS POR FECHA
 // ==============================
 
-async function mostrarAudiosPorFecha(
-    audios,
-    fechaSeleccionada
-) {
+async function mostrarAudiosPorFecha(audios, fechaSeleccionada) {
 
-    const audiosDelDia =
-        audios.filter(function (audio) {
+    const audiosDelDia = audios.filter(function (audio) {
 
-            return (
-                obtenerFechaLima(audio.created_at) ===
-                fechaSeleccionada
-            );
-        });
+        return obtenerFechaLima(audio.created_at) === fechaSeleccionada;
+    });
 
     listaAudios.innerHTML = "";
 
@@ -1103,56 +1098,45 @@ async function mostrarAudiosPorFecha(
         return;
     }
 
-    const {
-        data: { user }
-    } = await supabaseClient.auth.getUser();
+    const { data: authData, error: errorUsuario } =
+        await supabaseClient.auth.getUser();
+
+    if (errorUsuario) {
+        console.error("Error obteniendo usuario:", errorUsuario);
+    }
+
+    const user = authData?.user;
 
     for (const audio of audiosDelDia) {
 
-        const { data, error } =
-            await supabaseClient
-                .storage
-                .from("audios")
-                .createSignedUrl(
-                    audio.storage_path,
-                    3600
-                );
+        const { data, error } = await supabaseClient
+            .storage
+            .from("audios")
+            .createSignedUrl(audio.storage_path, 3600);
 
-        const elemento =
-            document.createElement("div");
-
+        const elemento = document.createElement("div");
         elemento.className = "audio-item";
 
-        const encabezado =
-            document.createElement("div");
-
+        const encabezado = document.createElement("div");
         encabezado.className = "audio-item-encabezado";
 
-        const informacion =
-            document.createElement("div");
-
+        const informacion = document.createElement("div");
         informacion.className = "audio-item-informacion";
 
-        const nombre =
-            document.createElement("strong");
-
+        const nombre = document.createElement("strong");
         nombre.textContent = audio.nombre;
 
-        const fecha =
-            new Date(audio.created_at);
+        const fecha = new Date(audio.created_at);
 
-        const hora =
-            fecha.toLocaleTimeString(
-                "es-PE",
-                {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                }
-            );
+        const hora = fecha.toLocaleTimeString(
+            "es-PE",
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
 
-        const horaTexto =
-            document.createElement("small");
-
+        const horaTexto = document.createElement("small");
         horaTexto.textContent = hora;
 
         informacion.appendChild(nombre);
@@ -1162,52 +1146,35 @@ async function mostrarAudiosPorFecha(
 
         if (user && user.id === audio.user_id) {
 
-            const botonEliminar =
-                document.createElement("button");
+            const botonEliminar = document.createElement("button");
 
             botonEliminar.type = "button";
             botonEliminar.className = "btn-eliminar-audio";
             botonEliminar.textContent = "Eliminar";
 
-            botonEliminar.addEventListener(
-                "click",
-                async function () {
+            botonEliminar.addEventListener("click", async function () {
 
-                    const confirmar =
-                        confirm(
-                            "¿Quieres eliminar este audio?"
-                        );
+                const confirmar = confirm(
+                    "¿Quieres eliminar este audio?"
+                );
 
-                    if (!confirmar) {
-                        return;
-                    }
+                if (!confirmar) {
+                    return;
+                }
 
-                    botonEliminar.disabled = true;
-                    botonEliminar.textContent = "Eliminando...";
+                botonEliminar.disabled = true;
+                botonEliminar.textContent = "Eliminando...";
+
+                try {
 
                     const { error: errorStorage } =
                         await supabaseClient
                             .storage
                             .from("audios")
-                            .remove([
-                                audio.storage_path
-                            ]);
+                            .remove([audio.storage_path]);
 
                     if (errorStorage) {
-
-                        console.error(
-                            "Error eliminando archivo:",
-                            errorStorage
-                        );
-
-                        botonEliminar.disabled = false;
-                        botonEliminar.textContent = "Eliminar";
-
-                        alert(
-                            "No se pudo eliminar el archivo de audio."
-                        );
-
-                        return;
+                        throw errorStorage;
                     }
 
                     const { error: errorRegistro } =
@@ -1217,27 +1184,25 @@ async function mostrarAudiosPorFecha(
                             .eq("id", audio.id);
 
                     if (errorRegistro) {
-
-                        console.error(
-                            "Error eliminando registro:",
-                            errorRegistro
-                        );
-
-                        alert(
-                            "El archivo se eliminó, pero no se pudo actualizar el historial."
-                        );
-
-                        await cargarAudios();
-
-                        return;
+                        throw errorRegistro;
                     }
 
-                    mensajeAudio.textContent =
-                        "Audio eliminado.";
+                    mensajeAudio.textContent = "Audio eliminado.";
 
                     await cargarAudios();
+
+                } catch (error) {
+
+                    console.error("Error eliminando audio:", error);
+
+                    alert(
+                        "No se pudo eliminar el audio: " + error.message
+                    );
+
+                    botonEliminar.disabled = false;
+                    botonEliminar.textContent = "Eliminar";
                 }
-            );
+            });
 
             encabezado.appendChild(botonEliminar);
         }
@@ -1246,19 +1211,16 @@ async function mostrarAudiosPorFecha(
 
         if (error || !data || !data.signedUrl) {
 
-            const errorTexto =
-                document.createElement("p");
+            const errorTexto = document.createElement("p");
 
             errorTexto.className = "sin-audios";
-            errorTexto.textContent =
-                "No se pudo cargar este audio.";
+            errorTexto.textContent = "No se pudo cargar este audio.";
 
             elemento.appendChild(errorTexto);
 
         } else {
 
-            const reproductor =
-                document.createElement("audio");
+            const reproductor = document.createElement("audio");
 
             reproductor.controls = true;
             reproductor.preload = "none";
@@ -1276,214 +1238,163 @@ async function mostrarAudiosPorFecha(
 // AUDIOS - BUSCAR POR FECHA
 // ==============================
 
-fechaAudios.addEventListener(
-    "change",
-    async function () {
+fechaAudios.addEventListener("change", async function () {
 
-        if (!fechaAudios.value) {
-            return;
-        }
-
-        await mostrarAudiosPorFecha(
-            audiosCargados,
-            fechaAudios.value
-        );
+    if (!fechaAudios.value) {
+        return;
     }
-);
+
+    await mostrarAudiosPorFecha(
+        audiosCargados,
+        fechaAudios.value
+    );
+});
 
 
 // ==============================
 // AUDIOS - ABRIR / CERRAR
 // ==============================
 
-btnAudios.addEventListener(
-    "click",
-    async function () {
+btnAudios.addEventListener("click", async function () {
 
-        const estabaAbierto =
-            panelAudios.classList.contains("visible");
+    const estabaAbierto =
+        panelAudios.classList.contains("visible");
 
-        panelAudios.classList.toggle("visible");
+    panelAudios.classList.toggle("visible");
 
-        if (!estabaAbierto) {
+    if (!estabaAbierto) {
 
-            mensajeAudio.textContent = "";
+        mensajeAudio.textContent = "";
 
-            await cargarAudios();
-        }
+        await cargarAudios();
     }
-);
+});
 
 
 // ==============================
 // AUDIOS - INICIAR GRABACIÓN
 // ==============================
 
-btnGrabarAudio.addEventListener(
-    "click",
-    async function () {
+btnGrabarAudio.addEventListener("click", async function () {
 
-        if (!navigator.mediaDevices ||
-            !navigator.mediaDevices.getUserMedia) {
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
 
-            mensajeAudio.textContent =
-                "Tu navegador no permite acceder al micrófono.";
+        mensajeAudio.textContent =
+            "Tu navegador no permite acceder al micrófono.";
 
-            return;
+        return;
+    }
+
+    if (!window.MediaRecorder) {
+
+        mensajeAudio.textContent =
+            "Tu navegador no permite grabar audios.";
+
+        return;
+    }
+
+    try {
+
+        mensajeAudio.textContent =
+            "Solicitando permiso para usar el micrófono...";
+
+        flujoMicrofono =
+            await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+
+        fragmentosAudio = [];
+
+        let opcionesGrabacion = {};
+
+        if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+
+            opcionesGrabacion.mimeType = "audio/webm;codecs=opus";
+
+        } else if (MediaRecorder.isTypeSupported("audio/webm")) {
+
+            opcionesGrabacion.mimeType = "audio/webm";
+
+        } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+
+            opcionesGrabacion.mimeType = "audio/mp4";
         }
 
-        if (!window.MediaRecorder) {
+        grabadoraAudio = new MediaRecorder(
+            flujoMicrofono,
+            opcionesGrabacion
+        );
 
-            mensajeAudio.textContent =
-                "Tu navegador no permite grabar audios.";
+        grabadoraAudio.addEventListener("dataavailable", function (evento) {
 
-            return;
-        }
-
-        try {
-
-            mensajeAudio.textContent =
-                "Solicitando permiso para usar el micrófono...";
-
-            flujoMicrofono =
-                await navigator.mediaDevices.getUserMedia({
-                    audio: true
-                });
-
-            fragmentosAudio = [];
-
-            let opcionesGrabacion = {};
-
-            if (
-                MediaRecorder.isTypeSupported(
-                    "audio/webm;codecs=opus"
-                )
-            ) {
-
-                opcionesGrabacion.mimeType =
-                    "audio/webm;codecs=opus";
-
-            } else if (
-                MediaRecorder.isTypeSupported(
-                    "audio/webm"
-                )
-            ) {
-
-                opcionesGrabacion.mimeType =
-                    "audio/webm";
-
-            } else if (
-                MediaRecorder.isTypeSupported(
-                    "audio/mp4"
-                )
-            ) {
-
-                opcionesGrabacion.mimeType =
-                    "audio/mp4";
+            if (evento.data && evento.data.size > 0) {
+                fragmentosAudio.push(evento.data);
             }
+        });
 
-            grabadoraAudio =
-                new MediaRecorder(
-                    flujoMicrofono,
-                    opcionesGrabacion
-                );
+        grabadoraAudio.addEventListener("stop", async function () {
 
-            grabadoraAudio.addEventListener(
-                "dataavailable",
-                function (evento) {
+            const tipoAudio = grabadoraAudio.mimeType || "audio/webm";
 
-                    if (evento.data &&
-                        evento.data.size > 0) {
-
-                        fragmentosAudio.push(
-                            evento.data
-                        );
-                    }
+            const archivoAudio = new Blob(
+                fragmentosAudio,
+                {
+                    type: tipoAudio
                 }
-            );
-
-            grabadoraAudio.addEventListener(
-                "stop",
-                async function () {
-
-                    const tipoAudio =
-                        grabadoraAudio.mimeType ||
-                        "audio/webm";
-
-                    const archivoAudio =
-                        new Blob(
-                            fragmentosAudio,
-                            {
-                                type: tipoAudio
-                            }
-                        );
-
-                    detenerMicrofono();
-
-                    await guardarAudioGrabado(
-                        archivoAudio,
-                        tipoAudio
-                    );
-                }
-            );
-
-            grabadoraAudio.start();
-
-            btnGrabarAudio.disabled = true;
-            btnDetenerAudio.disabled = false;
-
-            estadoGrabacion.textContent =
-                "🔴 Grabando audio...";
-
-            mensajeAudio.textContent =
-                "Cuando termines, presiona detener.";
-
-        } catch (error) {
-
-            console.error(
-                "Error iniciando grabación:",
-                error
             );
 
             detenerMicrofono();
 
-            btnGrabarAudio.disabled = false;
-            btnDetenerAudio.disabled = true;
+            await guardarAudioGrabado(
+                archivoAudio,
+                tipoAudio
+            );
+        });
 
-            estadoGrabacion.textContent = "";
+        grabadoraAudio.start();
 
-            mensajeAudio.textContent =
-                "No se pudo acceder al micrófono. Revisa los permisos del navegador.";
-        }
+        btnGrabarAudio.disabled = true;
+        btnDetenerAudio.disabled = false;
+
+        estadoGrabacion.textContent = "🔴 Grabando audio...";
+
+        mensajeAudio.textContent =
+            "Cuando termines, presiona detener.";
+
+    } catch (error) {
+
+        console.error("Error iniciando grabación:", error);
+
+        detenerMicrofono();
+
+        btnGrabarAudio.disabled = false;
+        btnDetenerAudio.disabled = true;
+
+        estadoGrabacion.textContent = "";
+
+        mensajeAudio.textContent =
+            "No se pudo acceder al micrófono. Revisa los permisos del navegador.";
     }
-);
+});
 
 
 // ==============================
 // AUDIOS - DETENER GRABACIÓN
 // ==============================
 
-btnDetenerAudio.addEventListener(
-    "click",
-    function () {
+btnDetenerAudio.addEventListener("click", function () {
 
-        if (
-            grabadoraAudio &&
-            grabadoraAudio.state !== "inactive"
-        ) {
+    if (grabadoraAudio && grabadoraAudio.state !== "inactive") {
 
-            btnDetenerAudio.disabled = true;
+        btnDetenerAudio.disabled = true;
 
-            estadoGrabacion.textContent =
-                "Procesando grabación...";
+        estadoGrabacion.textContent = "Procesando grabación...";
+        mensajeAudio.textContent = "Guardando tu audio...";
 
-            mensajeAudio.textContent =
-                "Guardando tu audio...";
-
-            grabadoraAudio.stop();
-        }
+        grabadoraAudio.stop();
     }
-);
+});
 
 
 // ==============================
@@ -1494,11 +1405,9 @@ function detenerMicrofono() {
 
     if (flujoMicrofono) {
 
-        flujoMicrofono
-            .getTracks()
-            .forEach(function (pista) {
-                pista.stop();
-            });
+        flujoMicrofono.getTracks().forEach(function (pista) {
+            pista.stop();
+        });
 
         flujoMicrofono = null;
     }
@@ -1514,10 +1423,7 @@ function detenerMicrofono() {
 // AUDIOS - GUARDAR EN SUPABASE
 // ==============================
 
-async function guardarAudioGrabado(
-    archivoAudio,
-    tipoAudio
-) {
+async function guardarAudioGrabado(archivoAudio, tipoAudio) {
 
     try {
 
@@ -1529,16 +1435,17 @@ async function guardarAudioGrabado(
             return;
         }
 
-        const {
-            data: { user }
-        } = await supabaseClient.auth.getUser();
+        const { data: authData, error: errorUsuario } =
+            await supabaseClient.auth.getUser();
+
+        if (errorUsuario) {
+            throw errorUsuario;
+        }
+
+        const user = authData.user;
 
         if (!user) {
-
-            mensajeAudio.textContent =
-                "Debes iniciar sesión para guardar un audio.";
-
-            return;
+            throw new Error("Debes iniciar sesión para guardar un audio.");
         }
 
         const nombre = obtenerNombre(user);
@@ -1551,66 +1458,45 @@ async function guardarAudioGrabado(
             extension = "ogg";
         }
 
-        const identificador =
-            crypto.randomUUID();
+        const identificador = crypto.randomUUID();
 
         const rutaArchivo =
             `${user.id}/${identificador}.${extension}`;
 
-        mensajeAudio.textContent =
-            "Subiendo audio...";
+        mensajeAudio.textContent = "Subiendo audio...";
 
-        const { error: errorSubida } =
-            await supabaseClient
-                .storage
-                .from("audios")
-                .upload(
-                    rutaArchivo,
-                    archivoAudio,
-                    {
-                        contentType: tipoAudio,
-                        upsert: false
-                    }
-                );
+        const { error: errorSubida } = await supabaseClient
+            .storage
+            .from("audios")
+            .upload(
+                rutaArchivo,
+                archivoAudio,
+                {
+                    contentType: tipoAudio,
+                    upsert: false
+                }
+            );
 
         if (errorSubida) {
-
-            console.error(
-                "Error subiendo audio:",
-                errorSubida
-            );
-
-            mensajeAudio.textContent =
-                "No se pudo subir el audio.";
-
-            return;
+            throw errorSubida;
         }
 
-        const { error: errorRegistro } =
-            await supabaseClient
-                .from("audios")
-                .insert({
-                    user_id: user.id,
-                    nombre: nombre,
-                    storage_path: rutaArchivo
-                });
+        const { error: errorRegistro } = await supabaseClient
+            .from("audios")
+            .insert({
+                user_id: user.id,
+                nombre: nombre,
+                storage_path: rutaArchivo
+            });
 
         if (errorRegistro) {
-
-            console.error(
-                "Error guardando información del audio:",
-                errorRegistro
-            );
 
             await supabaseClient
                 .storage
                 .from("audios")
                 .remove([rutaArchivo]);
 
-            mensajeAudio.textContent =
-                "No se pudo guardar el registro del audio.";
-
-            return;
+            throw errorRegistro;
         }
 
         mensajeAudio.textContent =
@@ -1620,13 +1506,10 @@ async function guardarAudioGrabado(
 
     } catch (error) {
 
-        console.error(
-            "Error procesando audio:",
-            error
-        );
+        console.error("Error procesando audio:", error);
 
         mensajeAudio.textContent =
-            "Ocurrió un problema al guardar el audio.";
+            "No se pudo guardar el audio: " + error.message;
 
     } finally {
 
@@ -1644,107 +1527,96 @@ async function guardarAudioGrabado(
 // LOGIN
 // ==============================
 
-btnLogin.addEventListener(
-    "click",
-    async function () {
+btnLogin.addEventListener("click", async function () {
 
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
-        mensajeLogin.textContent =
-            "Iniciando sesión...";
+    mensajeLogin.textContent = "Iniciando sesión...";
 
-        btnLogin.disabled = true;
+    btnLogin.disabled = true;
 
-        const { data, error } =
-            await supabaseClient.auth
-                .signInWithPassword({
-                    email: email,
-                    password: password
-                });
+    try {
+
+        const { data, error } = await supabaseClient.auth
+            .signInWithPassword({
+                email: email,
+                password: password
+            });
 
         if (error) {
-
-            console.error(error);
-
-            mensajeLogin.textContent =
-                "Correo o contraseña incorrectos.";
-
-            btnLogin.disabled = false;
-
-            return;
+            throw error;
         }
 
         mensajeLogin.textContent = "";
-        btnLogin.disabled = false;
 
         mostrarAplicacion(data.user);
+
+    } catch (error) {
+
+        console.error("Error iniciando sesión:", error);
+
+        mensajeLogin.textContent =
+            "Correo o contraseña incorrectos.";
+
+    } finally {
+
+        btnLogin.disabled = false;
     }
-);
+});
 
 
 // ==============================
 // TE EXTRAÑÉ - ABRIR / CERRAR
 // ==============================
 
-btnExtrane.addEventListener(
-    "click",
-    function () {
+btnExtrane.addEventListener("click", function () {
 
-        panelExtrane.classList.toggle("visible");
-    }
-);
+    panelExtrane.classList.toggle("visible");
+});
 
 
 // ==============================
 // REGISTRAR TE EXTRAÑÉ
 // ==============================
 
-btnRegistrarExtrane.addEventListener(
-    "click",
-    async function () {
+btnRegistrarExtrane.addEventListener("click", async function () {
 
-        const {
-            data: { user }
-        } = await supabaseClient.auth.getUser();
+    try {
+
+        const { data: authData, error: errorUsuario } =
+            await supabaseClient.auth.getUser();
+
+        if (errorUsuario) {
+            throw errorUsuario;
+        }
+
+        const user = authData.user;
 
         if (!user) {
-
-            mensajeExtrane.textContent =
-                "Debes iniciar sesión.";
-
-            return;
+            throw new Error("Debes iniciar sesión.");
         }
 
         const nombre = obtenerNombre(user);
 
-        const hoy =
-            new Date().toLocaleDateString(
-                "en-CA",
-                {
-                    timeZone: "America/Lima"
-                }
-            );
+        const hoy = new Date().toLocaleDateString(
+            "en-CA",
+            {
+                timeZone: "America/Lima"
+            }
+        );
 
-        const { data, error } =
-            await supabaseClient
-                .rpc(
-                    "incrementar_extrane",
-                    {
-                        p_user_id: user.id,
-                        p_nombre: nombre,
-                        p_fecha: hoy
-                    }
-                );
+        const { data, error } = await supabaseClient.rpc(
+            "incrementar_extrane",
+            {
+                p_user_id: user.id,
+                p_nombre: nombre,
+                p_fecha: hoy
+            }
+        );
 
         if (error) {
-
-            console.error(error);
-
-            mensajeExtrane.textContent =
-                "No se pudo registrar.";
-
-            return;
+            throw error;
         }
 
         const cantidad = data;
@@ -1755,208 +1627,188 @@ btnRegistrarExtrane.addEventListener(
             } más ❤️`;
 
         await cargarHistorialExtrane();
+
+    } catch (error) {
+
+        console.error("Error registrando Te extrañé:", error);
+
+        mensajeExtrane.textContent =
+            "No se pudo registrar: " + error.message;
     }
-);
+});
 
 
 // ==============================
 // DISCUSIONES - ABRIR / CERRAR
 // ==============================
 
-btnRegistro.addEventListener(
-    "click",
-    async function () {
+btnRegistro.addEventListener("click", async function () {
 
-        const estabaAbierto =
-            panelRegistro.classList.contains("visible");
+    const estabaAbierto =
+        panelRegistro.classList.contains("visible");
 
-        panelRegistro.classList.toggle("visible");
+    panelRegistro.classList.toggle("visible");
 
-        if (!estabaAbierto) {
-            await cargarRegistro();
-        }
+    if (!estabaAbierto) {
+        await cargarRegistro();
     }
-);
+});
 
 
 // ==============================
 // REGISTRAR DISCUSIÓN
 // ==============================
 
-btnDiscutimos.addEventListener(
-    "click",
-    async function () {
+btnDiscutimos.addEventListener("click", async function () {
 
-        btnDiscutimos.disabled = true;
+    btnDiscutimos.disabled = true;
 
-        const {
-            data: { user }
-        } = await supabaseClient.auth.getUser();
+    try {
+
+        const { data: authData, error: errorUsuario } =
+            await supabaseClient.auth.getUser();
+
+        if (errorUsuario) {
+            throw errorUsuario;
+        }
+
+        const user = authData.user;
 
         if (!user) {
-
-            alert("Debes iniciar sesión.");
-
-            btnDiscutimos.disabled = false;
-
-            return;
+            throw new Error("Debes iniciar sesión.");
         }
 
         const nombre = obtenerNombre(user);
 
-        if (
-            nombre !== "Ray" &&
-            nombre !== "Yandhira"
-        ) {
-
-            alert("Este correo no está autorizado.");
-
-            btnDiscutimos.disabled = false;
-
-            return;
+        if (nombre !== "Ray" && nombre !== "Yandhira") {
+            throw new Error("Este correo no está autorizado.");
         }
 
-        const { error } =
-            await supabaseClient
-                .from("discusiones")
-                .insert({
-                    registrado_por: nombre,
-                    user_id: user.id
-                });
+        const { error } = await supabaseClient
+            .from("discusiones")
+            .insert({
+                registrado_por: nombre,
+                user_id: user.id
+            });
 
         if (error) {
-
-            console.error(
-                "Error registrando:",
-                error
-            );
-
-            alert(
-                "No se pudo registrar la discusión."
-            );
-
-            btnDiscutimos.disabled = false;
-
-            return;
+            throw error;
         }
 
         await cargarRegistro();
 
+    } catch (error) {
+
+        console.error("Error registrando discusión:", error);
+
+        alert(error.message || "No se pudo registrar la discusión.");
+
+    } finally {
+
         btnDiscutimos.disabled = false;
     }
-);
+});
 
 
 // ==============================
 // CARTITAS - ABRIR / CERRAR
 // ==============================
 
-btnCartitas.addEventListener(
-    "click",
-    async function () {
+btnCartitas.addEventListener("click", async function () {
 
-        const estabaAbierto =
-            panelCartitas.classList.contains("visible");
+    const estabaAbierto =
+        panelCartitas.classList.contains("visible");
 
-        panelCartitas.classList.toggle("visible");
+    panelCartitas.classList.toggle("visible");
 
-        if (!estabaAbierto) {
+    if (!estabaAbierto) {
 
-            const {
-                data: { user }
-            } = await supabaseClient.auth.getUser();
+        const { data: authData, error } =
+            await supabaseClient.auth.getUser();
 
-            if (user) {
-
-                const nombre = obtenerNombre(user);
-
-                firmaCartita.textContent = nombre;
-
-                if (nombre === "Ray") {
-
-                    destinatarioCartita.textContent =
-                        "Escribe algo para el amor de tu vida (Yandhira)";
-
-                } else if (nombre === "Yandhira") {
-
-                    destinatarioCartita.textContent =
-                        "Escribe algo para el amor de tu vida (Ray)";
-
-                } else {
-
-                    destinatarioCartita.textContent =
-                        "Escribe algo para el amor de tu vida";
-                }
-            }
-
-            await cargarCartitas();
+        if (error) {
+            console.error("Error obteniendo usuario:", error);
         }
+
+        const user = authData?.user;
+
+        if (user) {
+
+            const nombre = obtenerNombre(user);
+
+            firmaCartita.textContent = nombre;
+
+            if (nombre === "Ray") {
+
+                destinatarioCartita.textContent =
+                    "Escribe algo para el amor de tu vida (Yandhira)";
+
+            } else if (nombre === "Yandhira") {
+
+                destinatarioCartita.textContent =
+                    "Escribe algo para el amor de tu vida (Ray)";
+
+            } else {
+
+                destinatarioCartita.textContent =
+                    "Escribe algo para el amor de tu vida";
+            }
+        }
+
+        await cargarCartitas();
     }
-);
+});
 
 
 // ==============================
 // CERRAR SESIÓN
 // ==============================
 
-btnLogout.addEventListener(
-    "click",
-    async function () {
+btnLogout.addEventListener("click", async function () {
 
-        if (
-            grabadoraAudio &&
-            grabadoraAudio.state !== "inactive"
-        ) {
-
-            grabadoraAudio.stop();
-        }
-
-        detenerMicrofono();
-
-        await supabaseClient.auth.signOut();
-
-        app.style.display = "none";
-        login.style.display = "flex";
-
-        emailInput.value = "";
-        passwordInput.value = "";
-
-        mensajeLogin.textContent = "";
-
-        panelRecuerdos.classList.add("visible");
-
-        panelExtrane.classList.remove("visible");
-        panelRegistro.classList.remove("visible");
-        panelCartitas.classList.remove("visible");
-        panelAudios.classList.remove("visible");
-
-        mensajeAudio.textContent = "";
-        estadoGrabacion.textContent = "";
+    if (grabadoraAudio && grabadoraAudio.state !== "inactive") {
+        grabadoraAudio.stop();
     }
-);
+
+    detenerMicrofono();
+
+    await supabaseClient.auth.signOut();
+
+    app.style.display = "none";
+    login.style.display = "flex";
+
+    emailInput.value = "";
+    passwordInput.value = "";
+
+    mensajeLogin.textContent = "";
+
+    panelRecuerdos.classList.add("visible");
+
+    panelExtrane.classList.remove("visible");
+    panelRegistro.classList.remove("visible");
+    panelCartitas.classList.remove("visible");
+    panelAudios.classList.remove("visible");
+
+    mensajeAudio.textContent = "";
+    estadoGrabacion.textContent = "";
+});
 
 
 // ==============================
 // NAVEGACIÓN
 // ==============================
 
-navInicio.addEventListener(
-    "click",
-    function () {
+navInicio.addEventListener("click", function () {
 
-        alert("no me creas maquina amor xd");
-    }
-);
+    alert("no me creas maquina amor xd");
+});
 
 
-navNosotros.addEventListener(
-    "click",
-    function () {
+navNosotros.addEventListener("click", function () {
 
-        navNosotros.classList.add("activo");
-        navInicio.classList.remove("activo");
-    }
-);
+    navNosotros.classList.add("activo");
+    navInicio.classList.remove("activo");
+});
 
 
 // ==============================
@@ -1965,14 +1817,22 @@ navNosotros.addEventListener(
 
 async function comprobarSesion() {
 
-    const { data } =
-        await supabaseClient.auth.getSession();
+    try {
 
-    if (data.session) {
+        const { data, error } =
+            await supabaseClient.auth.getSession();
 
-        mostrarAplicacion(
-            data.session.user
-        );
+        if (error) {
+            throw error;
+        }
+
+        if (data.session) {
+            mostrarAplicacion(data.session.user);
+        }
+
+    } catch (error) {
+
+        console.error("Error comprobando sesión:", error);
     }
 }
 
