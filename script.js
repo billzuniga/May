@@ -36,6 +36,85 @@ const btnSubirRecuerdo = document.getElementById("btnSubirRecuerdo");
 const mensajeRecuerdo = document.getElementById("mensajeRecuerdo");
 const listaRecuerdos = document.getElementById("listaRecuerdos");
 
+// NUEVOS ELEMENTOS PARA LA VISTA PREVIA
+
+const vistaPreviaRecuerdo = document.getElementById("vistaPreviaRecuerdo");
+const imagenPreviaRecuerdo = document.getElementById("imagenPreviaRecuerdo");
+
+let urlVistaPreviaRecuerdo = null;
+
+
+// MOSTRAR VISTA PREVIA AL SELECCIONAR UNA FOTOGRAFÍA
+
+fotoRecuerdo.addEventListener("change", function () {
+
+    const archivo = fotoRecuerdo.files[0];
+
+    // Liberar la URL anterior si existe.
+
+    if (urlVistaPreviaRecuerdo) {
+        URL.revokeObjectURL(urlVistaPreviaRecuerdo);
+        urlVistaPreviaRecuerdo = null;
+    }
+
+    // Ocultar la vista previa si no hay archivo.
+
+    if (!archivo) {
+
+        vistaPreviaRecuerdo.style.display = "none";
+        imagenPreviaRecuerdo.src = "";
+
+        return;
+    }
+
+    // Validar formato de imagen.
+
+    const tiposPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!tiposPermitidos.includes(archivo.type)) {
+
+        vistaPreviaRecuerdo.style.display = "none";
+        imagenPreviaRecuerdo.src = "";
+
+        mensajeRecuerdo.textContent =
+            "Usa una imagen JPG, PNG o WEBP.";
+
+        fotoRecuerdo.value = "";
+
+        return;
+    }
+
+    // Validar tamaño máximo de 8 MB.
+
+    if (archivo.size > 8 * 1024 * 1024) {
+
+        vistaPreviaRecuerdo.style.display = "none";
+        imagenPreviaRecuerdo.src = "";
+
+        mensajeRecuerdo.textContent =
+            "La fotografía debe pesar menos de 8 MB.";
+
+        fotoRecuerdo.value = "";
+
+        return;
+    }
+
+    // Crear una URL temporal para mostrar la fotografía.
+
+    urlVistaPreviaRecuerdo = URL.createObjectURL(archivo);
+
+    imagenPreviaRecuerdo.src = urlVistaPreviaRecuerdo;
+
+    vistaPreviaRecuerdo.style.display = "block";
+
+    mensajeRecuerdo.textContent =
+        "Fotografía seleccionada correctamente. ♡";
+});
+
 
 // ==============================
 // TE EXTRAÑÉ
@@ -482,8 +561,6 @@ async function cargarRecuerdos() {
 
     try {
 
-        // Obtener recuerdos registrados en la tabla.
-
         const { data, error } = await supabaseClient
             .from("recuerdos")
             .select("id, user_id, nombre, storage_path, descripcion, created_at")
@@ -520,8 +597,6 @@ async function cargarRecuerdos() {
         let recuerdosMostrados = 0;
 
         for (const recuerdo of data) {
-
-            // Obtener URL temporal para visualizar la imagen privada.
 
             const { data: archivo, error: errorUrl } =
                 await supabaseClient
@@ -590,8 +665,6 @@ async function cargarRecuerdos() {
 
             tarjeta.appendChild(imagen);
             tarjeta.appendChild(pie);
-
-            // Permitir eliminar los recuerdos propios.
 
             if (usuario && usuario.id === recuerdo.user_id) {
 
@@ -701,8 +774,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
     const archivo = fotoRecuerdo.files[0];
     const descripcion = textoRecuerdo.value.trim();
 
-    // Comprobar selección.
-
     if (!archivo) {
 
         mensajeRecuerdo.textContent =
@@ -710,8 +781,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
 
         return;
     }
-
-    // Validar formato.
 
     const tiposPermitidos = [
         "image/jpeg",
@@ -727,8 +796,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
         return;
     }
 
-    // Validar tamaño máximo.
-
     if (archivo.size > 8 * 1024 * 1024) {
 
         mensajeRecuerdo.textContent =
@@ -743,8 +810,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
 
         mensajeRecuerdo.textContent =
             "Comprobando tu sesión... ♡";
-
-        // Comprobar usuario autenticado.
 
         const { data: authData, error: errorUsuario } =
             await supabaseClient.auth.getUser();
@@ -764,16 +829,11 @@ btnSubirRecuerdo.addEventListener("click", async function () {
 
         const nombre = obtenerNombre(user);
 
-        // Obtener extensión.
-
         const extension = archivo.type === "image/png"
             ? "png"
             : archivo.type === "image/webp"
                 ? "webp"
                 : "jpg";
-
-        // Crear identificador único.
-        // Se incluye una alternativa por si randomUUID no está disponible.
 
         const identificador = window.crypto &&
             typeof window.crypto.randomUUID === "function"
@@ -783,8 +843,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
 
         const rutaArchivo =
             `${user.id}/${identificador}.${extension}`;
-
-        // SUBIR FOTOGRAFÍA AL STORAGE.
 
         mensajeRecuerdo.textContent =
             "Subiendo nuestra fotografía... ♡";
@@ -813,8 +871,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
             archivoSubido
         );
 
-        // REGISTRAR INFORMACIÓN EN LA TABLA.
-
         mensajeRecuerdo.textContent =
             "Guardando información del recuerdo... ♡";
 
@@ -829,8 +885,6 @@ btnSubirRecuerdo.addEventListener("click", async function () {
                 });
 
         if (errorRegistro) {
-
-            // Si falla el registro, intentar retirar el archivo subido.
 
             const { error: errorLimpieza } =
                 await supabaseClient
@@ -850,15 +904,21 @@ btnSubirRecuerdo.addEventListener("click", async function () {
 
         console.log("Recuerdo registrado correctamente en la tabla.");
 
-        // Limpiar formulario.
+        // LIMPIAR FORMULARIO Y VISTA PREVIA.
 
         fotoRecuerdo.value = "";
         textoRecuerdo.value = "";
 
+        if (urlVistaPreviaRecuerdo) {
+            URL.revokeObjectURL(urlVistaPreviaRecuerdo);
+            urlVistaPreviaRecuerdo = null;
+        }
+
+        imagenPreviaRecuerdo.src = "";
+        vistaPreviaRecuerdo.style.display = "none";
+
         mensajeRecuerdo.textContent =
             "¡Nuestro recuerdo se guardó correctamente! ♡";
-
-        // Actualizar la galería.
 
         const galeriaActualizada = await cargarRecuerdos();
 
