@@ -1417,10 +1417,12 @@ btnGrabarAudio.addEventListener("click", async function () {
         btnGrabarAudio.disabled = true;
         btnDetenerAudio.disabled = false;
 
+        btnGrabarAudio.classList.add("grabando");
+
         estadoGrabacion.textContent = "🔴 Grabando audio...";
 
         mensajeAudio.textContent =
-            "Cuando termines, presiona detener.";
+            "Cuando termines, presiona detener."    ;
 
     } catch (error) {
 
@@ -1475,7 +1477,9 @@ function detenerMicrofono() {
     btnGrabarAudio.disabled = false;
     btnDetenerAudio.disabled = true;
 
-    estadoGrabacion.textContent = "";
+    btnGrabarAudio.classList.remove("grabando");
+
+    estadoGrabacion.textContent = "";   
 }
 
 
@@ -1575,6 +1579,8 @@ async function guardarAudioGrabado(archivoAudio, tipoAudio) {
 
         btnGrabarAudio.disabled = false;
         btnDetenerAudio.disabled = true;
+
+        btnGrabarAudio.classList.remove("grabando");
 
         estadoGrabacion.textContent = "";
         grabadoraAudio = null;
