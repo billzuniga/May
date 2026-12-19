@@ -482,6 +482,7 @@ button {
     border: 0;
 }
 
+
 /* VISTA PREVIA DE FOTOGRAFÍA */
 
 .vista-previa-recuerdo {
@@ -522,22 +523,33 @@ button {
 }
 
 .boton-recuerdo {
+    width: 100%;
     border: none;
-    border-radius: 11px;
-    padding: 12px 16px;
-    background: #c94f7c;
+    border-radius: 14px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #e98bad, #c94f7c);
     color: white;
-    font-size: 13px;
-    transition: 0.2s;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 5px 14px rgba(201, 79, 124, 0.22);
+    transition: all 0.25s ease;
 }
 
-.boton-recuerdo:hover {
-    opacity: 0.92;
+.boton-recuerdo:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(201, 79, 124, 0.30);
+    background: linear-gradient(135deg, #ed9bb7, #bd416f);
+}
+
+.boton-recuerdo:active:not(:disabled) {
+    transform: scale(0.98);
 }
 
 .boton-recuerdo:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
 .mensaje-recuerdo,
@@ -1345,48 +1357,117 @@ button {
    BOTONES DE GRABACIÓN
 ============================== */
 
+.audio-controles,
 .botones-audio {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    align-items: center;
+    gap: 15px;
     flex-wrap: wrap;
 }
 
-.boton-grabar-audio,
-.boton-detener-audio {
+.boton-audio {
     border: none;
-    border-radius: 25px;
+    border-radius: 30px;
     padding: 12px 22px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    transition: 0.2s;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.25s ease;
 }
+
+/* BOTÓN GRABAR */
 
 .boton-grabar-audio {
-    background: #f6d4e0;
+    background: linear-gradient(135deg, #f8d6e3, #edabc4);
     color: #805466;
+    box-shadow: 0 4px 12px rgba(210, 130, 160, 0.20);
 }
 
-.boton-grabar-audio:hover {
-    background: #f0c4d4;
-    transform: translateY(-1px);
+.boton-grabar-audio:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(210, 130, 160, 0.30);
 }
+
+.boton-grabar-audio:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* ICONO DEL MICRÓFONO */
+
+.icono-microfono {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* ESTADO ACTIVO: GRABANDO */
+
+.boton-grabar-audio.grabando {
+    background: linear-gradient(135deg, #d94f83, #bd376d);
+    color: white;
+    box-shadow: 0 0 0 5px rgba(217, 79, 131, 0.12);
+    animation: pulsoGrabacion 1.5s infinite;
+    opacity: 1;
+    cursor: default;
+}
+
+.boton-grabar-audio.grabando .icono-microfono {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* BOTÓN DETENER */
 
 .boton-detener-audio {
-    background: #c94f7c;
-    color: white;
+    background: #f3e2e9;
+    color: #a45c78;
 }
 
-.boton-detener-audio:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
+.boton-detener-audio:hover:not(:disabled) {
+    background: #ebcbd9;
+    transform: translateY(-2px);
 }
 
-.boton-grabar-audio:disabled,
-.boton-detener-audio:disabled {
-    opacity: 0.5;
+.boton-detener-audio:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* BOTONES DESACTIVADOS */
+
+.boton-audio:disabled {
+    opacity: 0.45;
     cursor: not-allowed;
     transform: none;
+}
+
+.boton-grabar-audio.grabando:disabled {
+    opacity: 1;
+}
+
+/* ANIMACIÓN DE GRABACIÓN */
+
+@keyframes pulsoGrabacion {
+    0% {
+        box-shadow: 0 0 0 0 rgba(217, 79, 131, 0.35);
+    }
+
+    70% {
+        box-shadow: 0 0 0 9px rgba(217, 79, 131, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(217, 79, 131, 0);
+    }
 }
 
 
@@ -1624,12 +1705,12 @@ button {
         height: 38px;
     }
 
+    .audio-controles,
     .botones-audio {
         flex-direction: column;
     }
 
-    .boton-grabar-audio,
-    .boton-detener-audio {
+    .boton-audio {
         width: 100%;
     }
 }
