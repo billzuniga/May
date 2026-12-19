@@ -1,3 +1,4 @@
+
 /* ==============================
    GENERAL
 ============================== */
@@ -447,14 +448,16 @@ button {
 .panel-recuerdos.visible,
 .panel-extrane.visible,
 .panel-registro.visible,
-.panel-cartitas.visible {
+.panel-cartitas.visible,
+.panel-audios.visible {
     display: block !important;
 }
 
 .panel-recuerdos:not(.visible),
 .panel-extrane:not(.visible),
 .panel-registro:not(.visible),
-.panel-cartitas:not(.visible) {
+.panel-cartitas:not(.visible),
+.panel-audios:not(.visible) {
     display: none !important;
 }
 
@@ -1050,13 +1053,303 @@ button {
 
 
 /* ==============================
-   RESPONSIVE CARTITAS
+   AUDIOS
+============================== */
+
+.panel-audios {
+    margin: -2px 0 13px;
+}
+
+
+/* ==============================
+   GRABADOR DE AUDIOS
+============================== */
+
+.audio-grabador {
+    background: white;
+    border-left: 1px solid #efd4df;
+    border-right: 1px solid #efd4df;
+    padding: 22px 20px;
+    text-align: center;
+}
+
+.audio-grabador-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.audio-grabador-titulo > span {
+    font-size: 22px;
+    color: #d45e87;
+}
+
+.audio-grabador-titulo h4 {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.audio-grabador-titulo p {
+    color: #a28791;
+    font-size: 11px;
+}
+
+
+/* ==============================
+   BOTONES DE GRABACIÓN
+============================== */
+
+.botones-audio {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.boton-grabar-audio,
+.boton-detener-audio {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.boton-grabar-audio {
+    background: #f6d4e0;
+    color: #805466;
+}
+
+.boton-grabar-audio:hover {
+    background: #f0c4d4;
+    transform: translateY(-1px);
+}
+
+.boton-detener-audio {
+    background: #c94f7c;
+    color: white;
+}
+
+.boton-detener-audio:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.boton-grabar-audio:disabled,
+.boton-detener-audio:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==============================
+   ESTADO DE GRABACIÓN
+============================== */
+
+.estado-grabacion {
+    min-height: 20px;
+    margin-top: 16px;
+    color: #bd587e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mensaje-audio {
+    min-height: 20px;
+    margin-top: 8px;
+    color: #a8788b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==============================
+   HISTORIAL DE AUDIOS
+============================== */
+
+.historial-audios {
+    background: white;
+    border: 1px solid #efd4df;
+    border-radius: 0 0 17px 17px;
+    padding: 20px;
+}
+
+.historial-audios-titulo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.historial-audios-titulo > span {
+    font-size: 20px;
+}
+
+.historial-audios-titulo h4 {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.historial-audios-titulo p {
+    color: #a28791;
+    font-size: 11px;
+}
+
+
+/* ==============================
+   SELECTOR DE FECHA AUDIOS
+============================== */
+
+.selector-fecha-audios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: #fff4f8;
+    border-radius: 11px;
+}
+
+.selector-fecha-audios label {
+    color: #806771;
+    font-size: 12px;
+}
+
+.selector-fecha-audios input {
+    border: 1px solid #e5cfd7;
+    border-radius: 8px;
+    padding: 7px 8px;
+    background: white;
+    color: #6b505b;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+}
+
+.selector-fecha-audios input:focus {
+    border-color: #d39aaa;
+}
+
+
+/* ==============================
+   FECHAS DISPONIBLES AUDIOS
+============================== */
+
+.lista-fechas-audios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+
+/* ==============================
+   LISTA DE AUDIOS
+============================== */
+
+.lista-audios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.audio-item {
+    padding: 14px;
+    background: #fff4f8;
+    border-radius: 13px;
+    border: 1px solid #f1dce5;
+}
+
+.audio-item-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.audio-item-informacion {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.audio-item-informacion strong {
+    color: #604851;
+    font-size: 13px;
+}
+
+.audio-item-informacion small {
+    color: #a68b94;
+    font-size: 10px;
+}
+
+
+/* ==============================
+   REPRODUCTOR DE AUDIO
+============================== */
+
+.audio-item audio {
+    display: block;
+    width: 100%;
+    height: 40px;
+    border-radius: 20px;
+}
+
+
+/* ==============================
+   ELIMINAR AUDIO
+============================== */
+
+.btn-eliminar-audio {
+    flex-shrink: 0;
+    border: 1px solid #e8cbd6;
+    border-radius: 20px;
+    padding: 6px 11px;
+    background: white;
+    color: #a66b80;
+    font-size: 10px;
+    transition: 0.2s;
+}
+
+.btn-eliminar-audio:hover {
+    background: #f9e5ed;
+    border-color: #d9aabb;
+}
+
+.btn-eliminar-audio:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   SIN AUDIOS
+============================== */
+
+.sin-audios {
+    text-align: center;
+    color: #a28b93;
+    font-size: 12px;
+    padding: 12px 5px;
+}
+
+
+/* ==============================
+   RESPONSIVE CARTITAS Y AUDIOS
 ============================== */
 
 @media (max-width: 520px) {
 
     .cartita-escribir,
-    .historial-cartitas {
+    .historial-cartitas,
+    .audio-grabador,
+    .historial-audios {
         padding: 17px;
     }
 
@@ -1064,17 +1357,36 @@ button {
         min-height: 140px;
     }
 
-    .selector-fecha-cartitas {
+    .selector-fecha-cartitas,
+    .selector-fecha-audios {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .selector-fecha-cartitas input {
+    .selector-fecha-cartitas input,
+    .selector-fecha-audios input {
         width: 100%;
     }
 
     .cartita-item {
         padding: 13px;
+    }
+
+    .audio-item {
+        padding: 12px;
+    }
+
+    .audio-item audio {
+        height: 38px;
+    }
+
+    .botones-audio {
+        flex-direction: column;
+    }
+
+    .boton-grabar-audio,
+    .boton-detener-audio {
+        width: 100%;
     }
 }
 
@@ -1187,6 +1499,7 @@ button {
     .extrane-simple {
         padding: 17px;
     }
+
 
     .historial-extrane-item {
         padding: 10px;
