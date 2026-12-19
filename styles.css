@@ -386,6 +386,230 @@ button {
 
 
 /* ==============================
+   NUESTROS RECUERDOS - GALERÍA
+============================== */
+
+.recuerdos-subir {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recuerdos-formulario {
+    background: white;
+    border: 1px solid #efd4df;
+    border-radius: 17px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.recuerdos-formulario label {
+    color: #694d59;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.selector-foto {
+    width: 100%;
+    min-height: 92px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    border: 1px dashed #dba9bd;
+    border-radius: 16px;
+    background: #fff7fa;
+    color: #87566b;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.selector-foto:hover {
+    background: #fcecf2;
+    border-color: #c97898;
+    transform: translateY(-1px);
+}
+
+.recuerdos-formulario:focus-within .selector-foto {
+    outline: 2px solid #c97898;
+    outline-offset: 3px;
+}
+
+.selector-foto-icono {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #f4dce6;
+    color: #a65f7d;
+    font-size: 29px;
+    line-height: 1;
+}
+
+.selector-foto-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.selector-foto-textos strong {
+    color: #805267;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.selector-foto-textos small {
+    color: #a17d8d;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.input-foto-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.texto-recuerdo {
+    width: 100%;
+    min-height: 85px;
+    resize: vertical;
+    border: 1px solid #ead0db;
+    border-radius: 12px;
+    padding: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #604851;
+    background: #fffafd;
+}
+
+.texto-recuerdo:focus {
+    border-color: #d77d9d;
+}
+
+.boton-recuerdo {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 16px;
+    background: #c94f7c;
+    color: white;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.boton-recuerdo:hover {
+    opacity: 0.92;
+}
+
+.boton-recuerdo:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensaje-recuerdo,
+.sin-recuerdos {
+    min-height: 18px;
+    color: #a07889;
+    font-size: 12px;
+    text-align: center;
+}
+
+.recuerdos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.recuerdo-vacio {
+    grid-column: 1 / -1;
+}
+
+.recuerdo-tarjeta {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #efd4df;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(201, 79, 124, 0.07);
+}
+
+.recuerdo-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #fff1f6;
+}
+
+.recuerdo-pie {
+    padding: 12px;
+}
+
+.recuerdo-descripcion {
+    color: #604851;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 7px;
+}
+
+.recuerdo-pie small {
+    display: block;
+    color: #a68b94;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.btn-eliminar-recuerdo {
+    margin-top: 9px;
+    border: 1px solid #e8cbd6;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: white;
+    color: #a66b80;
+    font-size: 10px;
+}
+
+.btn-eliminar-recuerdo:hover {
+    background: #f9e5ed;
+}
+
+.btn-eliminar-recuerdo:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+    .recuerdos-formulario {
+        padding: 17px;
+    }
+
+    .recuerdos-grid {
+        gap: 9px;
+    }
+
+    .recuerdo-pie {
+        padding: 9px;
+    }
+}
+
+
+/* ==============================
    BOTONES DE APARTADOS
 ============================== */
 
