@@ -1,737 +1,740 @@
 
-<!DOCTYPE html>
-<html lang="es">
+    <!DOCTYPE html>
+    <html lang="es">
 
-<head>
-    <meta charset="UTF-8">
+    <head>
+        <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>May ♡</title>
-
-    <link
-        rel="stylesheet"
-        href="styles.css"
-    >
-</head>
-
-<body>
-
-    <main class="contenedor">
-
-        <!-- LOGIN -->
-
-        <section
-            id="login"
-            class="pantalla-login"
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
         >
 
-            <div class="login-corazon">
-                ♡
-            </div>
+        <title>May ♡</title>
 
-            <header class="login-header">
-                <h1>May</h1>
-                <p>nuestro pequeño rincón</p>
-            </header>
-
-            <div class="tarjeta-login">
-
-                <h2>Bienvenidos</h2>
-
-                <p class="texto-login">
-                    Un pequeño espacio para nosotros.
-                </p>
-
-                <div class="campo">
-                    <label for="email">
-                        Correo electrónico
-                    </label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Tu correo"
-                    >
-                </div>
-
-                <div class="campo">
-                    <label for="password">
-                        Contraseña
-                    </label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Tu contraseña"
-                    >
-                </div>
-
-                <button
-                    id="btnLogin"
-                    class="boton-principal"
-                    type="button"
-                >
-                    Entrar
-                    <span>♡</span>
-                </button>
-
-                <p
-                    id="mensajeLogin"
-                    class="mensaje-login"
-                ></p>
-
-            </div>
-
-            <p class="frase-login">
-                Espero que te guste, mi niña hermosa.♡
-            </p>
-
-        </section>
-
-
-        <!-- APLICACIÓN -->
-
-        <section
-            id="app"
-            style="display: none;"
+        <link
+            rel="stylesheet"
+            href="styles.css"
         >
+    </head>
 
-            <!-- CABECERA -->
+    <body>
 
-            <header class="encabezado-app">
+        <main class="contenedor">
 
-                <p class="pequeno-titulo">
-                    NUESTRO PEQUEÑO ESPACIO
-                </p>
-
-                <h1>May ♡</h1>
-
-                <p id="usuarioActual"></p>
-
-            </header>
-
-
-            <!-- PERFIL -->
+            <!-- LOGIN -->
 
             <section
-                id="nosotros"
-                class="seccion-nosotros"
+                id="login"
+                class="pantalla-login"
             >
 
-                <div class="perfil-pareja">
-
-                    <div class="perfil-superior">
-
-                        <div class="presentacion">
-
-                            <div class="avatar avatar-ray">
-                                R
-                            </div>
-
-                            <div class="corazon-centro">
-                                ♡
-                            </div>
-
-                            <div class="avatar avatar-yandhira">
-                                Y
-                            </div>
-
-                        </div>
-
-                        <div class="perfil-info">
-                            <h2>Ray & Yandhira</h2>
-                            <p>nuestro pequeño rincón ♡</p>
-                        </div>
-
-                    </div>
-
-                    <div class="perfil-descripcion">
-                        <span>
-                            Un lugar para nuestros días buenos, malos y todos los que vendrán, para que nunca se nos olvide todo lo que hemos vivido. ♡
-                        </span>
-                    </div>
-
-                    <div class="perfil-datos">
-
-                        <div>
-                            <strong>♡</strong>
-                            <small>juntos</small>
-                        </div>
-
-                        <div>
-                            <strong>∞</strong>
-                            <small>momentos</small>
-                        </div>
-
-                        <div>
-                            <strong>2</strong>
-                            <small>nosotros</small>
-                        </div>
-
-                    </div>
-
+                <div class="login-corazon">
+                    ♡
                 </div>
 
+                <header class="login-header">
+                    <h1>May</h1>
+                    <p>nuestro pequeño rincón</p>
+                </header>
 
-                <!-- RECUERDOS -->
+                <div class="tarjeta-login">
 
-                <div class="seccion-titulo">
+                    <h2>Bienvenidos</h2>
 
-                    <span>📸</span>
+                    <p class="texto-login">
+                        Un pequeño espacio para nosotros.
+                    </p>
 
-                    <div>
-                        <h2>Nuestros recuerdos</h2>
-                        <p>momentos que queremos guardar</p>
-                    </div>
+                    <div class="campo">
+                        <label for="email">
+                            Correo electrónico
+                        </label>
 
-                </div>
-
-                <div
-                    id="panelRecuerdos"
-                    class="panel-recuerdos visible"
-                >
-
-                    <div class="recuerdos-subir">
-
-                        <div class="recuerdos-formulario">
-
-                            <label
-                                for="fotoRecuerdo"
-                                class="selector-foto"
-                            >
-                                <span
-                                    class="selector-foto-icono"
-                                    aria-hidden="true"
-                                >📷</span>
-
-                                <span class="selector-foto-textos">
-                                    <strong>Añadir una fotografía</strong>
-                                    <small>Selecciona un recuerdo especial</small>
-                                </span>
-                            </label>
-
-                            <input
-                                type="file"
-                                id="fotoRecuerdo"
-                                class="input-foto-oculto"
-                                accept="image/jpeg,image/png,image/webp"
-                            >
-
-                            <!-- NUEVA VISTA PREVIA DE LA FOTOGRAFÍA -->
-
-                            <div
-                                id="vistaPreviaRecuerdo"
-                                style="display: none;"
-                            >
-                                <img
-                                    id="imagenPreviaRecuerdo"
-                                    src=""
-                                    alt="Vista previa de la fotografía seleccionada"
-                                    style="max-width: 100%; max-height: 250px; object-fit: contain;"
-                                >
-                            </div>
-
-                            <label for="textoRecuerdo">
-                                Escribe algo sobre este momento
-                            </label>
-
-                            <textarea
-                                id="textoRecuerdo"
-                                class="texto-recuerdo"
-                                maxlength="300"
-                                placeholder="Un recuerdo que quiero guardar contigo... ♡"
-                            ></textarea>
-
-                            <button
-                                id="btnSubirRecuerdo"
-                                class="boton-recuerdo"
-                                type="button"
-                            >
-                                📸 Guardar recuerdo
-                            </button>
-
-                            <p
-                                id="mensajeRecuerdo"
-                                class="mensaje-recuerdo"
-                            ></p>
-
-                        </div>
-
-                        <div
-                            id="listaRecuerdos"
-                            class="recuerdos-grid"
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Tu correo"
                         >
-
-                            <div class="recuerdo-vacio">
-                                <div class="recuerdo-vacio-icono">♡</div>
-
-                                <h3>
-                                    Todavía no tenemos recuerdos guardados
-                                </h3>
-
-                                <p>
-                                    Aquí iremos guardando nuestras fotos, momentos y recuerdos juntos.
-                                </p>
-                            </div>
-
-                        </div>
-
                     </div>
 
-                </div>
+                    <div class="campo">
+                        <label for="password">
+                            Contraseña
+                        </label>
 
-
-                <!-- BOTONES -->
-
-                <div class="apartados">
-
-                    <!-- TE EXTRAÑÉ -->
-
-                    <button
-                        id="btnExtrane"
-                        class="apartado apartado-chat"
-                        type="button"
-                    >
-                        <span class="apartado-icono">❤️</span>
-
-                        <span class="apartado-texto">
-                            <strong>Te extrañé</strong>
-                            <small>pequeños detalles para el otro</small>
-                        </span>
-
-                        <span class="apartado-corazon">♡</span>
-                    </button>
-
-
-                    <!-- PANEL TE EXTRAÑÉ -->
-
-                    <div
-                        id="panelExtrane"
-                        class="panel-extrane"
-                    >
-
-                        <div class="extrane-simple">
-
-                            <h3>Te extrañé</h3>
-
-                            <p class="pregunta-extrane">
-                                ¿Me extrañaste?
-                            </p>
-
-                            <button
-                                id="btnRegistrarExtrane"
-                                class="boton-extrane"
-                                type="button"
-                            >
-                                ❤️ Te extrañé
-                            </button>
-
-                            <div
-                                id="mensajeExtrane"
-                                class="mensaje-extrane"
-                            ></div>
-
-                        </div>
-
-                        <div class="historial-extrane">
-
-                            <div class="historial-extrane-titulo">
-                                <span>📖</span>
-
-                                <div>
-                                    <h4>Nuestro historial</h4>
-                                    <p>pequeños detalles que quedan guardados</p>
-                                </div>
-                            </div>
-
-                            <div
-                                id="listaHistorialExtrane"
-                                class="lista-historial-extrane"
-                            >
-                                <p class="sin-historial-extrane">
-                                    Todavía no hay registros.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- DISCUSIONES -->
-
-                    <button
-                        id="btnRegistro"
-                        class="apartado apartado-chat"
-                        type="button"
-                    >
-                        <span class="apartado-icono">💭</span>
-
-                        <span class="apartado-texto">
-                            <strong>Discusiones</strong>
-                            <small>nuestro pequeño historial</small>
-                        </span>
-
-                        <span class="apartado-corazon">♡</span>
-                    </button>
-
-
-                    <!-- PANEL DISCUSIONES -->
-
-                    <div
-                        id="panelRegistro"
-                        class="panel-registro"
-                    >
-
-                        <div class="chat-encabezado">
-
-                            <div class="chat-avatar">💭</div>
-
-                            <div>
-                                <h3>Discusiones</h3>
-                                <p>nuestro pequeño registro</p>
-                            </div>
-
-                        </div>
-
-                        <div class="registro-saldo">
-
-                            <span>Fondo acumulado</span>
-
-                            <strong id="saldoRegistro">
-                                S/ 0.00
-                            </strong>
-
-                            <p id="detalleSaldo">
-                                Ray: S/ 0.00 · Yandhira: S/ 0.00
-                            </p>
-
-                        </div>
-
-                        <button
-                            id="btnDiscutimos"
-                            class="boton-discutimos"
-                            type="button"
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="may...y"
                         >
-                            + DISCUTIMOS
-                        </button>
-
-                        <div class="historial">
-
-                            <div class="historial-titulo">
-                                <span>📖</span>
-                                <h3>Historial</h3>
-                            </div>
-
-                            <div
-                                id="listaHistorial"
-                                class="lista-historial"
-                            >
-                                <p class="sin-registros">
-                                    Todavía no hay discusiones registradas.
-                                </p>
-                            </div>
-
-                        </div>
-
                     </div>
-
-
-                    <!-- CARTITAS -->
 
                     <button
-                        id="btnCartitas"
-                        class="apartado apartado-chat"
+                        id="btnLogin"
+                        class="boton-principal"
                         type="button"
                     >
-                        <span class="apartado-icono">💌</span>
-
-                        <span class="apartado-texto">
-                            <strong>Cartitas</strong>
-                            <small>cosas que queremos decirnos</small>
-                        </span>
-
-                        <span class="apartado-corazon">♡</span>
+                        Entrar
+                        <span>♡</span>
                     </button>
 
-
-                    <!-- PANEL CARTITAS -->
-
-                    <div
-                        id="panelCartitas"
-                        class="panel-cartitas"
-                    >
-
-                        <div class="chat-encabezado">
-
-                            <div class="chat-avatar">💌</div>
-
-                            <div>
-                                <h3>Cartitas</h3>
-                                <p>palabras que queremos guardar</p>
-                            </div>
-
-                        </div>
-
-                        <div class="cartita-escribir">
-
-                            <div class="cartita-escribir-titulo">
-                                <span>♡</span>
-
-                                <div>
-                                    <h4 id="destinatarioCartita">
-                                        Escribe algo para el amor de tu vida
-                                    </h4>
-
-                                    <p>Una pequeña carta para guardar.</p>
-                                </div>
-                            </div>
-
-                            <textarea
-                                id="contenidoCartita"
-                                class="contenido-cartita"
-                                placeholder="Escribe aquí lo que quieras decirme..."
-                            ></textarea>
-
-                            <div class="cartita-firma">
-                                <span>Con cariño,</span>
-                                <strong id="firmaCartita">...</strong>
-                            </div>
-
-                            <button
-                                id="btnGuardarCartita"
-                                class="boton-cartita"
-                                type="button"
-                            >
-                                💌 Guardar cartita
-                            </button>
-
-                            <div
-                                id="mensajeCartita"
-                                class="mensaje-cartita"
-                            ></div>
-
-                        </div>
-
-                        <div class="historial-cartitas">
-
-                            <div class="historial-cartitas-titulo">
-                                <span>📖</span>
-
-                                <div>
-                                    <h4>Nuestras cartitas</h4>
-                                    <p>palabras que decidimos guardar</p>
-                                </div>
-                            </div>
-
-                            <div class="selector-fecha-cartitas">
-                                <label for="fechaCartitas">
-                                    Buscar por fecha
-                                </label>
-
-                                <input
-                                    type="date"
-                                    id="fechaCartitas"
-                                >
-                            </div>
-
-                            <div
-                                id="listaFechasCartitas"
-                                class="lista-fechas-cartitas"
-                            ></div>
-
-                            <div
-                                id="listaCartitas"
-                                class="lista-cartitas"
-                            >
-                                <p class="sin-cartitas">
-                                    Todavía no hay cartitas guardadas.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- AUDIOS PARA TI -->
-
-                    <button
-                        id="btnAudios"
-                        class="apartado apartado-chat"
-                        type="button"
-                    >
-                        <span class="apartado-icono">🎙️</span>
-
-                        <span class="apartado-texto">
-                            <strong>Audios para ti</strong>
-                            <small>nuestras voces, siempre cerquita</small>
-                        </span>
-
-                        <span class="apartado-corazon">♡</span>
-                    </button>
-
-
-                    <!-- PANEL AUDIOS -->
-
-                    <div
-                        id="panelAudios"
-                        class="panel-audios"
-                    >
-
-                        <div class="chat-encabezado">
-
-                            <div class="chat-avatar">🎙️</div>
-
-                            <div>
-                                <h3>Audios para ti</h3>
-                                <p>pequeños mensajes de voz ♡</p>
-                            </div>
-
-                        </div>
-
-                        <div class="audio-grabador">
-
-                            <div class="audio-grabador-titulo">
-                                <span>♡</span>
-
-                                <div>
-                                    <h4>Déjame escucharte</h4>
-                                    <p>Graba un mensaje para el otro.</p>
-                                </div>
-                            </div>
-
-                            <div
-                                id="estadoGrabacion"
-                                class="estado-grabacion"
-                            >
-                                Listos para grabar ♡
-                            </div>
-
-                            <div class="audio-controles">
-
-                                <button
-                                    id="btnGrabarAudio"
-                                    class="boton-audio"
-                                    type="button"
-                                >
-                                    🎙️ Grabar audio
-                                </button>
-
-                                <button
-                                    id="btnDetenerAudio"
-                                    class="boton-audio boton-detener-audio"
-                                    type="button"
-                                    disabled
-                                >
-                                    ■ Detener
-                                </button>
-
-                            </div>
-
-                            <div
-                                id="mensajeAudio"
-                                class="mensaje-audio"
-                            ></div>
-
-                        </div>
-
-                        <div class="historial-audios">
-
-                            <div class="historial-audios-titulo">
-                                <span>📖</span>
-
-                                <div>
-                                    <h4>Nuestras voces</h4>
-                                    <p>mensajes que queremos conservar</p>
-                                </div>
-                            </div>
-
-                            <div class="selector-fecha-audios">
-                                <label for="fechaAudios">
-                                    Buscar por fecha
-                                </label>
-
-                                <input
-                                    type="date"
-                                    id="fechaAudios"
-                                >
-                            </div>
-
-                            <div
-                                id="listaFechasAudios"
-                                class="lista-fechas-audios"
-                            ></div>
-
-                            <div
-                                id="listaAudios"
-                                class="lista-audios"
-                            >
-                                <p class="sin-audios">
-                                    Todavía no hay audios guardados.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <p
+                        id="mensajeLogin"
+                        class="mensaje-login"
+                    ></p>
 
                 </div>
 
-
-                <!-- NAVEGACIÓN -->
-
-                <nav class="navegacion">
-
-                    <button
-                        id="navInicio"
-                        class="nav-item"
-                        type="button"
-                    >
-                        <span>🏠</span>
-                        <small>Inicio</small>
-                    </button>
-
-                    <button
-                        id="navNosotros"
-                        class="nav-item activo"
-                        type="button"
-                    >
-                        <span>💌</span>
-                        <small>Nosotros</small>
-                    </button>
-
-                </nav>
-
-
-                <!-- CERRAR SESIÓN -->
-
-                <button
-                    id="btnLogout"
-                    class="boton-logout"
-                    type="button"
-                >
-                    Cerrar sesión
-                </button>
+                <p class="frase-login">
+                    Espero que te guste, mi niña hermosa.♡
+                </p>
 
             </section>
 
-        </section>
 
-    </main>
+            <!-- APLICACIÓN -->
+
+            <section
+                id="app"
+                style="display: none;"
+            >
+
+                <!-- CABECERA -->
+
+                <header class="encabezado-app">
+
+                    <p class="pequeno-titulo">
+                        NUESTRO PEQUEÑO ESPACIO
+                    </p>
+
+                    <h1>May ♡</h1>
+
+                    <p id="usuarioActual"></p>
+
+                </header>
 
 
-    <!-- SUPABASE -->
+                <!-- PERFIL -->
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+                <section
+                    id="nosotros"
+                    class="seccion-nosotros"
+                >
 
-    <script src="script.js"></script>
+                    <div class="perfil-pareja">
 
-</body>
+                        <div class="perfil-superior">
 
-</html>
-        
+                            <div class="presentacion">
+
+                                <div class="avatar avatar-ray">
+                                    R
+                                </div>
+
+                                <div class="corazon-centro">
+                                    ♡
+                                </div>
+
+                                <div class="avatar avatar-yandhira">
+                                    Y
+                                </div>
+
+                            </div>
+
+                            <div class="perfil-info">
+                                <h2>Ray & Yandhira</h2>
+                                <p>nuestro pequeño espacio ♡</p>
+                            </div>
+
+                        </div>
+
+                        <div class="perfil-descripcion">
+                            <span>
+                                Un lugar para nuestros días buenos, malos y todos los que vendrán, para que nunca se nos olvide todo lo que hemos vivido. ♡
+                            </span>
+                        </div>
+
+                        <div class="perfil-datos">
+
+                            <div>
+                                <strong>♡</strong>
+                                <small>juntos</small>
+                            </div>
+
+                            <div>
+                                <strong>∞</strong>
+                                <small>momentos</small>
+                            </div>
+
+                            <div>
+                                <strong>2</strong>
+                                <small>nosotros</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECUERDOS -->
+
+                    <div class="seccion-titulo">
+
+                        <span>📸</span>
+
+                        <div>
+                            <h2>Nuestros recuerdos</h2>
+                            <p>momentos que queremos guardar</p>
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="panelRecuerdos"
+                        class="panel-recuerdos visible"
+                    >
+
+                        <div class="recuerdos-subir">
+
+                            <div class="recuerdos-formulario">
+
+                                <label
+                                    for="fotoRecuerdo"
+                                    class="selector-foto"
+                                >
+                                    <span
+                                        class="selector-foto-icono"
+                                        aria-hidden="true"
+                                    >📷</span>
+
+                                    <span class="selector-foto-textos">
+                                        <strong>Añadir una fotografía</strong>
+                                        <small>Selecciona un recuerdo especial</small>
+                                    </span>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="fotoRecuerdo"
+                                    class="input-foto-oculto"
+                                    accept="image/jpeg,image/png,image/webp"
+                                >
+
+                                <!-- NUEVA VISTA PREVIA DE LA FOTOGRAFÍA -->
+
+                                <div
+                                    id="vistaPreviaRecuerdo"
+                                    style="display: none;"
+                                >
+                                    <img
+                                        id="imagenPreviaRecuerdo"
+                                        src=""
+                                        alt="Vista previa de la fotografía seleccionada"
+                                        style="max-width: 100%; max-height: 250px; object-fit: contain;"
+                                    >
+                                </div>
+
+                                <label for="textoRecuerdo">
+                                    Escribe algo sobre este momento
+                                </label>
+
+                                <textarea
+                                    id="textoRecuerdo"
+                                    class="texto-recuerdo"
+                                    maxlength="300"
+                                    placeholder="Un recuerdo que quiero guardar contigo... ♡"
+                                ></textarea>
+
+                                <button
+                                    id="btnSubirRecuerdo"
+                                    class="boton-recuerdo"
+                                    type="button"
+                                >
+                                    <span class="icono-guardar-recuerdo">♡</span>
+                                    <span>Guardar recuerdo</span>
+                                </button>
+
+                                <p
+                                    id="mensajeRecuerdo"
+                                    class="mensaje-recuerdo"
+                                ></p>
+
+                            </div>
+
+                            <div
+                                id="listaRecuerdos"
+                                class="recuerdos-grid"
+                            >
+
+                                <div class="recuerdo-vacio">
+                                    <div class="recuerdo-vacio-icono">♡</div>
+
+                                    <h3>
+                                        Todavía no tenemos recuerdos guardados
+                                    </h3>
+
+                                    <p>
+                                        Aquí iremos guardando nuestras fotos, momentos y recuerdos juntos.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTONES -->
+
+                    <div class="apartados">
+
+                        <!-- TE EXTRAÑÉ -->
+
+                        <button
+                            id="btnExtrane"
+                            class="apartado apartado-chat"
+                            type="button"
+                        >
+                            <span class="apartado-icono">❤️</span>
+
+                            <span class="apartado-texto">
+                                <strong>Te extrañé</strong>
+                                <small>pequeños detalles para el otro</small>
+                            </span>
+
+                            <span class="apartado-corazon">♡</span>
+                        </button>
+
+
+                        <!-- PANEL TE EXTRAÑÉ -->
+
+                        <div
+                            id="panelExtrane"
+                            class="panel-extrane"
+                        >
+
+                            <div class="extrane-simple">
+
+                                <h3>Te extrañé</h3>
+
+                                <p class="pregunta-extrane">
+                                    ¿Me extrañaste?
+                                </p>
+
+                                <button
+                                    id="btnRegistrarExtrane"
+                                    class="boton-extrane"
+                                    type="button"
+                                >
+                                    ❤️ Te extrañé
+                                </button>
+
+                                <div
+                                    id="mensajeExtrane"
+                                    class="mensaje-extrane"
+                                ></div>
+
+                            </div>
+
+                            <div class="historial-extrane">
+
+                                <div class="historial-extrane-titulo">
+                                    <span>📖</span>
+
+                                    <div>
+                                        <h4>Nuestro historial</h4>
+                                        <p>pequeños detalles que quedan guardados</p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    id="listaHistorialExtrane"
+                                    class="lista-historial-extrane"
+                                >
+                                    <p class="sin-historial-extrane">
+                                        Todavía no hay registros.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DISCUSIONES -->
+
+                        <button
+                            id="btnRegistro"
+                            class="apartado apartado-chat"
+                            type="button"
+                        >
+                            <span class="apartado-icono">💭</span>
+
+                            <span class="apartado-texto">
+                                <strong>Discusiones</strong>
+                                <small>nuestro pequeño historial</small>
+                            </span>
+
+                            <span class="apartado-corazon">♡</span>
+                        </button>
+
+
+                        <!-- PANEL DISCUSIONES -->
+
+                        <div
+                            id="panelRegistro"
+                            class="panel-registro"
+                        >
+
+                            <div class="chat-encabezado">
+
+                                <div class="chat-avatar">💭</div>
+
+                                <div>
+                                    <h3>Discusiones</h3>
+                                    <p>nuestro pequeño registro</p>
+                                </div>
+
+                            </div>
+
+                            <div class="registro-saldo">
+
+                                <span>Fondo acumulado</span>
+
+                                <strong id="saldoRegistro">
+                                    S/ 0.00
+                                </strong>
+
+                                <p id="detalleSaldo">
+                                    Ray: S/ 0.00 · Yandhira: S/ 0.00
+                                </p>
+
+                            </div>
+
+                            <button
+                                id="btnDiscutimos"
+                                class="boton-discutimos"
+                                type="button"
+                            >
+                                + DISCUTIMOS
+                            </button>
+
+                            <div class="historial">
+
+                                <div class="historial-titulo">
+                                    <span>📖</span>
+                                    <h3>Historial</h3>
+                                </div>
+
+                                <div
+                                    id="listaHistorial"
+                                    class="lista-historial"
+                                >
+                                    <p class="sin-registros">
+                                        Todavía no hay discusiones registradas.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CARTITAS -->
+
+                        <button
+                            id="btnCartitas"
+                            class="apartado apartado-chat"
+                            type="button"
+                        >
+                            <span class="apartado-icono">💌</span>
+
+                            <span class="apartado-texto">
+                                <strong>Cartitas</strong>
+                                <small>cosas que queremos decirnos</small>
+                            </span>
+
+                            <span class="apartado-corazon">♡</span>
+                        </button>
+
+
+                        <!-- PANEL CARTITAS -->
+
+                        <div
+                            id="panelCartitas"
+                            class="panel-cartitas"
+                        >
+
+                            <div class="chat-encabezado">
+
+                                <div class="chat-avatar">💌</div>
+
+                                <div>
+                                    <h3>Cartitas</h3>
+                                    <p>palabras que queremos guardar</p>
+                                </div>
+
+                            </div>
+
+                            <div class="cartita-escribir">
+
+                                <div class="cartita-escribir-titulo">
+                                    <span>♡</span>
+
+                                    <div>
+                                        <h4 id="destinatarioCartita">
+                                            Escribe algo para el amor de tu vida
+                                        </h4>
+
+                                        <p>Una pequeña carta para guardar.</p>
+                                    </div>
+                                </div>
+
+                                <textarea
+                                    id="contenidoCartita"
+                                    class="contenido-cartita"
+                                    placeholder="Escribe aquí lo que quieras decirme..."
+                                ></textarea>
+
+                                <div class="cartita-firma">
+                                    <span>Con cariño,</span>
+                                    <strong id="firmaCartita">...</strong>
+                                </div>
+
+                                <button
+                                    id="btnGuardarCartita"
+                                    class="boton-cartita"
+                                    type="button"
+                                >
+                                    💌 Guardar cartita
+                                </button>
+
+                                <div
+                                    id="mensajeCartita"
+                                    class="mensaje-cartita"
+                                ></div>
+
+                            </div>
+
+                            <div class="historial-cartitas">
+
+                                <div class="historial-cartitas-titulo">
+                                    <span>📖</span>
+
+                                    <div>
+                                        <h4>Nuestras cartitas</h4>
+                                        <p>palabras que decidimos guardar</p>
+                                    </div>
+                                </div>
+
+                                <div class="selector-fecha-cartitas">
+                                    <label for="fechaCartitas">
+                                        Buscar por fecha
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="fechaCartitas"
+                                    >
+                                </div>
+
+                                <div
+                                    id="listaFechasCartitas"
+                                    class="lista-fechas-cartitas"
+                                ></div>
+
+                                <div
+                                    id="listaCartitas"
+                                    class="lista-cartitas"
+                                >
+                                    <p class="sin-cartitas">
+                                        Todavía no hay cartitas guardadas.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- AUDIOS PARA TI -->
+
+                        <button
+                            id="btnAudios"
+                            class="apartado apartado-chat"
+                            type="button"
+                        >
+                            <span class="apartado-icono">🎙️</span>
+
+                            <span class="apartado-texto">
+                                <strong>Audios para ti</strong>
+                                <small>Quisiera escucharte todos los días</small>
+                            </span>
+
+                            <span class="apartado-corazon">♡</span>
+                        </button>
+
+
+                        <!-- PANEL AUDIOS -->
+
+                        <div
+                            id="panelAudios"
+                            class="panel-audios"
+                        >
+
+                            <div class="chat-encabezado">
+
+                                <div class="chat-avatar">🎙️</div>
+
+                                <div>
+                                    <h3>Audios para ti</h3>
+                                    <p>pequeños mensajes de voz ♡</p>
+                                </div>
+
+                            </div>
+
+                            <div class="audio-grabador">
+
+                                <div class="audio-grabador-titulo">
+                                    <span>♡</span>
+
+                                    <div>
+                                        <h4>Déjame escucharte</h4>
+                                        <p>Graba un mensaje para el otro.</p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    id="estadoGrabacion"
+                                    class="estado-grabacion"
+                                >
+                                    Listos para grabar ♡
+                                </div>
+
+                            <div class="audio-controles">
+
+                                    <button
+                                        id="btnGrabarAudio"
+                                        class="boton-audio boton-grabar-audio"
+                                        type="button"
+                                    >
+                                        <span class="icono-microfono" aria-hidden="true">🎙️</span>
+                                        <span>Grabar audio</span>
+                                    </button>
+
+                                    <button
+                                        id="btnDetenerAudio"
+                                        class="boton-audio boton-detener-audio"
+                                        type="button"
+                                        disabled
+                                    >
+                                    <span aria-hidden="true">■</span>
+                                    <span>Detener</span>
+                                </button>
+
+                            </div>
+
+                                <div
+                                    id="mensajeAudio"
+                                    class="mensaje-audio"
+                                ></div>
+
+                            </div>
+
+                            <div class="historial-audios">
+
+                                <div class="historial-audios-titulo">
+                                    <span>📖</span>
+
+                                    <div>
+                                        <h4>Nuestras voces</h4>
+                                        <p>mensajes que queremos conservar</p>
+                                    </div>
+                                </div>
+
+                                <div class="selector-fecha-audios">
+                                    <label for="fechaAudios">
+                                        Buscar por fecha
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="fechaAudios"
+                                    >
+                                </div>
+
+                                <div
+                                    id="listaFechasAudios"
+                                    class="lista-fechas-audios"
+                                ></div>
+
+                                <div
+                                    id="listaAudios"
+                                    class="lista-audios"
+                                >
+                                    <p class="sin-audios">
+                                        Todavía no hay audios guardados.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NAVEGACIÓN -->
+
+                    <nav class="navegacion">
+
+                        <button
+                            id="navInicio"
+                            class="nav-item"
+                            type="button"
+                        >
+                            <span>🏠</span>
+                            <small>Inicio</small>
+                        </button>
+
+                        <button
+                            id="navNosotros"
+                            class="nav-item activo"
+                            type="button"
+                        >
+                            <span>💌</span>
+                            <small>Nosotros</small>
+                        </button>
+
+                    </nav>
+
+
+                    <!-- CERRAR SESIÓN -->
+
+                    <button
+                        id="btnLogout"
+                        class="boton-logout"
+                        type="button"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- SUPABASE -->
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+        <script src="script.js"></script>
+
+    </body>
+
+    </html>
+            
